@@ -1,8 +1,12 @@
 // Textos de la landing. Solo español (Colombia).
 // No hay registro público: el negocio lo crea el dueño de la plataforma, así que los botones piden acceso.
+const whatsapp = import.meta.env.PUBLIC_WHATSAPP || '573117952897';
+const whatsappUrl = (text) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+
 export const site = {
     appUrl: import.meta.env.PUBLIC_APP_URL || 'https://app.cobrofacil.co',
-    contactUrl: import.meta.env.PUBLIC_CONTACT_URL || 'mailto:hola@cobrofacil.co',
+    contactUrl: whatsappUrl('Hola, quiero registrar mi negocio en Cobro Fácil.'),
+    planUrl: (plan) => whatsappUrl(`Hola, quiero registrar mi negocio en Cobro Fácil con el plan ${plan}.`),
 };
 
 export const c = {

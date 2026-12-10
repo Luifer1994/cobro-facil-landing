@@ -6,7 +6,7 @@ import { c, site } from '../content.js';
         <h1 class="font-display text-[clamp(36px,5.5vw,60px)] font-bold leading-[1.04] tracking-[-0.035em] text-balance">{c.heroTitle} <span class="text-primary">{c.heroAccent}</span></h1>
         <p class="max-w-xl text-lg text-muted-foreground">{c.heroText}</p>
         <div class="flex flex-wrap items-center gap-3">
-            <a href={site.contactUrl} class="flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground">{c.cta}<span class="icon-[solar--arrow-right-linear] size-5" /></a>
+            <a href={site.contactUrl} target="_blank" rel="noopener" class="flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground">{c.cta}<span class="icon-[solar--arrow-right-linear] size-5" /></a>
             <span class="text-sm text-muted-foreground">{c.ctaNote}</span>
         </div>
     </div>

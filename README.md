@@ -2,7 +2,7 @@
 
 Página pública de Cobro Fácil en Astro y Tailwind 4, con los mismos tokens que la app (`src/styles/global.css`), sin PrimeVue. Solo en español.
 
-No hay registro público: los negocios los crea el dueño de la plataforma desde el panel central de la app. Por eso los botones dicen "Solicitar acceso" y llevan a `PUBLIC_CONTACT_URL` (un `mailto:` o un enlace de WhatsApp como `https://wa.me/57300…`). "Entrar" lleva a `PUBLIC_APP_URL/login`.
+No hay registro público: los negocios los crea el dueño de la plataforma desde el panel central de la app. Por eso los botones dicen "Solicitar acceso" y abren WhatsApp al `PUBLIC_WHATSAPP` (por defecto 573117952897) con el mensaje ya escrito; en los planes, el mensaje dice cuál eligió. "Entrar" lleva a `PUBLIC_APP_URL/login`.
 
 Los textos están en `src/content.js`.
 

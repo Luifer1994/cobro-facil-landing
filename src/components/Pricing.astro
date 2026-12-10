@@ -10,7 +10,7 @@ const c = content.plans;
             <b class="font-display text-xl">{name}</b>
             <p><span class="font-display text-3xl font-semibold tabular-nums">{price}</span> <span class="text-sm text-muted-foreground">{c.month}</span></p>
             <ul class="flex flex-col gap-2 text-sm">{feats.map((f) => <li class="flex gap-2"><span class="icon-[solar--check-circle-linear] size-5 shrink-0 text-primary" />{f}</li>)}</ul>
-            <a href={site.contactUrl} class:list={['mt-auto grid h-12 place-items-center rounded-full font-bold', i === 1 ? 'bg-primary text-primary-foreground' : 'ring-[1.5px] ring-inset ring-border']}>{c.choose}</a>
+            <a href={site.planUrl(name)} target="_blank" rel="noopener" class:list={['mt-auto grid h-12 place-items-center rounded-full font-bold', i === 1 ? 'bg-primary text-primary-foreground' : 'ring-[1.5px] ring-inset ring-border']}>{c.choose}</a>
         </div>
     ))}</div>
 </section>
