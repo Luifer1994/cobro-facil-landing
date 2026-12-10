@@ -1,0 +1,16 @@
+---
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { c, site } from '../content.js';
+---
+<header class="sticky top-0 z-30 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+    <div class="mx-auto flex h-18 max-w-6xl items-center gap-4 px-[max(16px,env(safe-area-inset-left))]">
+        <a href="/" aria-label="Cobro Fácil, inicio"><Logo /></a>
+        <nav class="ml-6 hidden gap-6 text-sm font-semibold text-muted-foreground lg:flex">{c.nav.map(([href, label]) => <a href={href} class="hover:text-foreground">{label}</a>)}</nav>
+        <div class="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <a href={`${site.appUrl}/login`} class="hidden h-11 items-center rounded-full px-4 text-sm font-bold sm:flex">{c.login}</a>
+            <a href={site.contactUrl} class="flex h-11 items-center rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground">{c.cta}</a>
+        </div>
+    </div>
+</header>

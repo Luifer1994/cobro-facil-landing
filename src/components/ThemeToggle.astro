@@ -1,0 +1,17 @@
+<button type="button" data-theme-toggle class="grid size-11 place-items-center rounded-full bg-card" aria-label="Cambiar tema">
+    <span class="icon-[solar--moon-linear] size-5 dark:hidden" aria-hidden="true"></span>
+    <span class="icon-[solar--sun-2-linear] hidden size-5 dark:block" aria-hidden="true"></span>
+</button>
+<script>
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+            const dark = !document.documentElement.classList.contains('dark');
+            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            try {
+                const ui = JSON.parse(localStorage.getItem('cf:ui') || '{}');
+                localStorage.setItem('cf:ui', JSON.stringify({ ...ui, themeMode: dark ? 'dark' : 'light' }));
+            } catch {}
+        }),
+    );
+</script>

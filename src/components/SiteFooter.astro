@@ -1,0 +1,11 @@
+---
+import Logo from './Logo.astro';
+import { c } from '../content.js';
+---
+<footer class="bg-hero text-hero-foreground">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-[max(16px,env(safe-area-inset-left))] py-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
+        <Logo white />
+        <p class="max-w-2xl text-sm text-hero-muted">{c.footer}</p>
+        <p class="text-sm text-hero-muted">© {new Date().getFullYear()} Cobro Fácil · cobrofacil.co</p>
+    </div>
+</footer>

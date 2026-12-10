@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const { title = 'Cobro Fácil · App de cobro diario para negocios de préstamos', description = 'Presta, cobra y cuadra caja sin cuaderno. Cuotas automáticas, rutas ordenadas por cercanía, cobradores en vivo, modo sin internet y liquidación diaria.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Organization', name: 'Cobro Fácil', url: Astro.site?.href, logo: new URL('/icon-512.png', Astro.site).href },
+        {
+            '@type': 'SoftwareApplication', name: 'Cobro Fácil', operatingSystem: 'Android, iOS, Web', applicationCategory: 'FinanceApplication', areaServed: 'Colombia', inLanguage: 'es-CO',
+            offers: [{ '@type': 'Offer', name: 'Básico', price: 49900, priceCurrency: 'COP' }, { '@type': 'Offer', name: 'Pro', price: 119900, priceCurrency: 'COP' }, { '@type': 'Offer', name: 'Empresa', price: 249900, priceCurrency: 'COP' }],
+        },
+    ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_CO" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#0c3a2b" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" />
+        <script is:inline>
+            // Claro por defecto, como la app. Solo es oscuro si la persona lo eligió.
+            try {
+                const dark = JSON.parse(localStorage.getItem('cf:ui') || '{}').themeMode === 'dark';
+                document.documentElement.classList.toggle('dark', dark);
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            } catch {}
+        </script>
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    </head>
+    <body class="min-h-dvh bg-background text-foreground antialiased">
+        <SiteHeader />
+        <main><slot /></main>
+        <SiteFooter />
+    </body>
+</html>

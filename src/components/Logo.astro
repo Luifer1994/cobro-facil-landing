@@ -1,0 +1,11 @@
+---
+// Isotipo + "Cobro Fácil" (Sora 700). white: sobre la bóveda esmeralda.
+const { white = false, size = 32 } = Astro.props;
+---
+<span class="inline-flex items-center gap-2.5" role="img" aria-label="Cobro Fácil">
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
+        <path d="M35.3 12.7A16 16 0 1 0 35.3 35.3" fill="none" class={white ? 'stroke-white' : 'stroke-primary'} stroke-width="6.4" stroke-linecap="round" />
+        <path d="M16.6 24.6l5.8 5.6 18.1-18.6" fill="none" class="stroke-accent" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class:list={['font-display text-[22px] font-bold tracking-[-0.03em]', white ? 'text-white' : 'text-foreground']} aria-hidden="true">Cobro <span class={white ? 'text-accent' : 'text-primary'}>Fácil</span></span>
+</span>

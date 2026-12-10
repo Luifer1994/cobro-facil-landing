@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cobrofacil.co/sitemap-index.xml

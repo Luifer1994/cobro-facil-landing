@@ -1,0 +1,11 @@
+---
+import { c as content } from '../content.js';
+const c = content.how;
+const icons = ['icon-[solar--hand-money-linear]', 'icon-[solar--wallet-money-linear]', 'icon-[solar--calculator-linear]'];
+---
+<section id="como-funciona" class="mx-auto max-w-6xl px-[max(16px,env(safe-area-inset-left))] py-14">
+    <h2 class="font-display text-[clamp(28px,4vw,40px)] font-bold tracking-[-0.025em]">{c.title}</h2>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">{c.steps.map(([title, text], i) => (
+        <li class="flex flex-col gap-3 rounded-3xl bg-card p-6"><span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground"><span class:list={[icons[i], 'size-6']} /></span><b class="text-lg">{i + 1}. {title}</b><p class="text-muted-foreground">{text}</p></li>
+    ))}</ol>
+</section>
