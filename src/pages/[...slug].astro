@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Phone from '../components/Phone.astro';
+import Related from '../components/Related.astro';
+import { cta, price, whatsapp } from '../site.js';
+
+// Páginas de funciones y soluciones: src/content/paginas/**.md. La ruta del archivo es la URL.
+export async function getStaticPaths() {
+    return (await getCollection('paginas')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const trail = [...(entry.id.startsWith('funciones/') ? [['/funciones/', 'Funciones']] : []), [`/${entry.id}/`, data.nav]];
+const message = data.whatsapp ?? 'Hola, quiero registrar mi negocio en Cobro Fácil.';
+---
+<Base title={data.title} description={data.description} ogAlt={data.h1} trail={trail} faq={data.faq} product>
+    <section class="wrap grid items-center gap-10 py-10 lg:grid-cols-[1fr_340px] lg:gap-16">
+        <div>
+            <Breadcrumbs trail={trail} />
+            <h1 class="h1 mt-5">{data.h1}</h1>
+            <p class="mt-5 max-w-2xl text-lg text-muted-foreground">{data.lead}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+                <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn btn-primary">{cta}</a>
+                <a href="/precio/" class="btn btn-soft">{price.label} al mes</a>
+            </div>
+        </div>
+        <Phone src={data.image} alt={data.imageAlt} eager />
+    </section>
+    <div class="wrap max-w-3xl! py-8"><div class="prose"><Content /></div></div>
+    {data.faq.length > 0 && <Faq items={data.faq} />}
+    <Related ids={data.related} />
+    <CtaBand message={message} />
+</Base>

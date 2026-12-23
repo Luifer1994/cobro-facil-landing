@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import { pages } from '../lib/pages.js';
+const { ids, title = 'Sigue por aquí' } = Astro.props;
+// `guias/x` es una guía, el resto de colecciones son páginas, y lo demás sale de lib/pages. Un id malo rompe el build.
+const cards = await Promise.all(ids.map(async (id) => {
+    const preset = pages[`/${id}/`];
+    if (preset) return { href: `/${id}/`, title: preset.og, text: preset.description };
+    const entry = id.startsWith('guias/') ? await getEntry('guias', id.slice(6)) : await getEntry('paginas', id);
+    if (!entry) throw new Error(`Enlace relacionado que no existe: ${id}`);
+    return { href: `/${id}/`, title: entry.data.h1, text: entry.data.summary };
+}));
+---
+<section class="wrap py-10">
+    <h2 class="h2">{title}</h2>
+    <ul class="mt-6 grid gap-4 md:grid-cols-3">{cards.map((card) => (
+        <li class="relative flex flex-col gap-2 rounded-3xl bg-card p-6"><h3 class="font-display text-lg font-bold leading-snug"><a href={card.href} class="after:absolute after:inset-0 after:rounded-3xl hover:underline">{card.title}</a></h3><p class="text-sm text-muted-foreground">{card.text}</p></li>
+    ))}</ul>
+</section>

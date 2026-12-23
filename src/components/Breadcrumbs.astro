@@ -1,0 +1,10 @@
+---
+// Migas visibles; las mismas van en los datos estructurados (Base → trail).
+const { trail } = Astro.props;
+---
+<nav aria-label="Migas" class="text-sm text-muted-foreground">
+    <ol class="flex flex-wrap items-center gap-x-2">
+        <li><a href="/" class="inline-block py-1 underline-offset-4 hover:underline">Inicio</a></li>
+        {trail.map(([href, label], i) => <li class="flex items-center gap-2"><span aria-hidden="true">/</span>{i === trail.length - 1 ? <span aria-current="page" class="text-foreground">{label}</span> : <a href={href} class="inline-block py-1 underline-offset-4 hover:underline">{label}</a>}</li>)}
+    </ol>
+</nav>

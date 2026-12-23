@@ -1,15 +1,104 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Features from '../components/Features.astro';
-import Pricing from '../components/Pricing.astro';
+import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Phone from '../components/Phone.astro';
+import PriceCard from '../components/PriceCard.astro';
+import { cta, price, whatsapp } from '../site.js';
+import mapa from '../assets/app/mapa-ruta-de-cobro.png';
+import liquidacion from '../assets/app/liquidacion-del-dia.png';
+import panel from '../assets/app/panel-del-negocio.png';
+
+const guias = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const split = [['Falta por cobrar', '$ 1.064.000'], ['Prestado hoy', '$ 3.200.000'], ['Gastos', '$ 96.000']];
+const steps = [
+    ['icon-[solar--hand-money-linear]', 'Presta', 'Cédula, nombre, WhatsApp y la ubicación de la casa. Las cuotas se calculan solas, sin domingos ni festivos.'],
+    ['icon-[solar--wallet-money-linear]', 'Cobra', 'El cobrador ve en el mapa a quién visitar primero. Lo atrasado se suma solo a la cuota de hoy.'],
+    ['icon-[solar--calculator-linear]', 'Liquida', 'Base + cobrado − préstamos − gastos. Cuentas los billetes y la app te dice si cuadra.'],
+];
+const shots = [
+    [mapa, 'Ruta de cobro en el mapa de Cobro Fácil con las paradas en orden y el recorrido por las calles', 'La ruta, en orden', 'Cada parada con lo que debe hoy y cómo va el cliente.', '/funciones/rutas-de-cobro/'],
+    [liquidacion, 'Liquidación diaria de cobradores en Cobro Fácil con base, cobrado, prestado y gastos', 'La caja, cuadrada', 'Cuánto debe entregar cada cobrador, sin sacar cuentas.', '/funciones/liquidacion-de-caja/'],
+    [panel, 'Panel del negocio en Cobro Fácil con recaudo, préstamos, gastos y utilidad', 'El negocio, en una pantalla', 'Lo recaudado, lo prestado y la utilidad por fecha o por ruta.', '/funciones/clientes-y-cartera/'],
+];
+const faq = [
+    { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio. Es un solo precio con todo incluido: cobradores, rutas, clientes y créditos sin límite.` },
+    { q: '¿Cómo empiezo?', a: 'Escríbenos por WhatsApp. Creamos tu negocio, te entregamos el usuario de administrador y desde ahí agregas a tus cobradores.' },
+    { q: '¿Qué pasa si el cobrador no tiene señal?', a: 'Sigue cobrando y prestando. Todo se guarda en el celular con la hora real y sube solo cuando vuelve la señal, sin contarse dos veces.' },
+    { q: '¿Cómo se calculan las cuotas?', a: 'Monto más interés, dividido en cuotas iguales. Tú eliges los días que no se cobra y si se saltan los festivos de Colombia.' },
+    { q: '¿Puedo tener varias rutas y cobradores?', a: 'Sí. Cada cobrador ve solo sus rutas y tú ves todo el negocio en el panel.' },
+    { q: '¿Funciona en iPhone, Android y computador?', a: 'Sí. El dueño suele usarlo en el computador y los cobradores en el celular.' },
+];
 ---
-<Base>
-    <Hero />
-    <HowItWorks />
-    <Features />
-    <Pricing />
-    <Faq />
+<Base product faq={faq}>
+    <section class="wrap grid items-center gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+        <div class="flex flex-col gap-6">
+            <h1 class="h1">App de cobro diario <span class="text-primary">para prestamistas</span></h1>
+            <p class="max-w-xl text-lg text-muted-foreground">Presta en la calle, ordena la ruta por cercanía, cobra aunque no haya señal y liquida a tus cobradores en minutos. Tu cartera al día, cobro por cobro.</p>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href={whatsapp.link()} target="_blank" rel="noopener" class="btn btn-primary">{cta}<span class="icon-[solar--arrow-right-linear] size-5" aria-hidden="true" /></a>
+                <a href="/funciones/" class="btn btn-soft">Ver funciones</a>
+            </div>
+            <p class="text-muted-foreground"><b class="text-foreground">{price.label} al mes, todo incluido.</b> Sin límite de cobradores.</p>
+        </div>
+        <div class="relative overflow-hidden rounded-[28px] bg-hero p-6 text-hero-foreground" role="img" aria-label="Ejemplo de la caja del día en Cobro Fácil: 2.846.000 pesos recaudados de una meta de 3.910.000">
+            <span class="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full border-[26px] border-accent opacity-[.12]"></span>
+            <p class="relative text-sm text-hero-muted">Recaudado hoy</p>
+            <p class="relative mt-1 font-display text-[clamp(36px,10vw,44px)] font-bold leading-none tracking-tight tabular-nums">$ 2.846.000</p>
+            <p class="relative mt-2 text-sm text-hero-muted">de una meta de $ 3.910.000</p>
+            <div class="relative mt-5 h-2 overflow-hidden rounded-full bg-hero-line"><i class="block h-full w-[73%] rounded-full bg-accent"></i></div>
+            <div class="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-hero-line">{split.map(([l, v]) => <div class="bg-hero px-2 py-3 sm:px-3"><p class="text-xs text-hero-muted">{l}</p><b class="font-display text-[13px] tabular-nums whitespace-nowrap sm:text-base">{v}</b></div>)}</div>
+            <div class="mt-5 flex items-center gap-3 rounded-2xl bg-card p-3 text-foreground">
+                <span class="grid size-11 place-items-center rounded-[14px] bg-accent-soft font-bold text-accent-soft-foreground">1</span>
+                <div class="min-w-0 flex-1"><p class="text-xs font-bold text-muted-foreground">Siguiente, a 180 m</p><b>Tienda La Esquina</b></div>
+                <b class="font-display tabular-nums">$ 12.000</b>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap py-12">
+        <h2 class="h2">Presta, cobra y liquida en la misma app</h2>
+        <ol class="mt-8 grid gap-4 md:grid-cols-3">{steps.map(([icon, title, text], i) => (
+            <li class="flex flex-col gap-3 rounded-3xl bg-card p-6"><span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[icon, 'size-6']} /></span><h3 class="font-display text-lg font-bold">{i + 1}. {title}</h3><p class="text-muted-foreground">{text}</p></li>
+        ))}</ol>
+    </section>
+
+    <section class="bg-card py-16">
+        <div class="wrap">
+            <h2 class="h2">Así se ve el trabajo del día</h2>
+            <p class="mt-3 max-w-2xl text-lg text-muted-foreground">Pantallas reales de la app con datos de prueba.</p>
+            <ul class="mt-9 grid gap-12 md:grid-cols-3 md:gap-6">{shots.map(([src, alt, title, text, href]) => (
+                <li class="flex flex-col gap-5"><Phone src={src} alt={alt} /><div class="text-center"><h3 class="font-display text-lg font-bold"><a href={href} class="underline-offset-4 hover:underline">{title}</a></h3><p class="mt-1 text-muted-foreground">{text}</p></div></li>
+            ))}</ul>
+        </div>
+    </section>
+
+    <section class="wrap py-16">
+        <h2 class="h2">Todo lo que pasa en la calle, en tu celular</h2>
+        <div class="mt-8"><FeatureGrid /></div>
+    </section>
+
+    <section class="wrap py-8">
+        <h2 class="h2">Un solo precio</h2>
+        <p class="mb-8 mt-3 max-w-2xl text-lg text-muted-foreground">No hay planes ni funciones bloqueadas. Pagas lo mismo aunque tu equipo crezca.</p>
+        <PriceCard />
+    </section>
+
+    <section class="wrap py-14">
+        <h2 class="h2">Un software para prestamistas, no una hoja de cálculo</h2>
+        <div class="mt-5 grid gap-6 text-lg text-muted-foreground md:grid-cols-2">
+            <p>Si cobras a diario, semanal o quincenal, tu problema no es sumar. Es saber quién pagó hoy, cuánto hay en la calle y cuánto debe entregar cada cobrador. Mira cómo trabaja un <a href="/software-para-prestamistas/" class="font-semibold text-primary underline underline-offset-4">software para prestamistas</a> y en qué momento una <a href="/control-de-prestamos-en-excel/" class="font-semibold text-primary underline underline-offset-4">hoja de Excel se queda corta</a>.</p>
+            <p>Para tu equipo es una <a href="/app-para-cobradores/" class="font-semibold text-primary underline underline-offset-4">app para cobradores</a> que muestra la ruta, cobra y manda el recibo. Y si solo necesitas sacar una cuenta ahora, usa la <a href="/calculadora-de-prestamos/" class="font-semibold text-primary underline underline-offset-4">calculadora de préstamos</a> gratis, sin registro.</p>
+        </div>
+    </section>
+
+    <section class="wrap py-8">
+        <div class="flex flex-wrap items-end justify-between gap-3"><h2 class="h2">Guías para tu negocio</h2><a href="/guias/" class="py-2 font-bold text-primary underline underline-offset-4">Ver todas las guías</a></div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">{guias.map((g) => <li class="relative flex flex-col gap-2 rounded-3xl bg-card p-6"><h3 class="font-display text-lg font-bold leading-snug"><a href={`/guias/${g.id}/`} class="after:absolute after:inset-0 after:rounded-3xl hover:underline">{g.data.h1}</a></h3><p class="text-muted-foreground">{g.data.summary}</p></li>)}</ul>
+    </section>
+
+    <Faq items={faq} />
+    <CtaBand />
 </Base>

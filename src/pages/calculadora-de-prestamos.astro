@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Related from '../components/Related.astro';
+const trail = [['/calculadora-de-prestamos/', 'Calculadora de préstamos']];
+const faq = [
+    { q: '¿Cómo calcula la cuota?', a: 'Suma el interés al monto, divide el total entre el número de cuotas y redondea hacia arriba. La última cuota corrige la diferencia para que el total sea exacto.' },
+    { q: '¿El interés es mensual?', a: 'No. Es el porcentaje total que se suma al monto una sola vez, sin importar cuánto dure el préstamo.' },
+    { q: '¿Tiene en cuenta los festivos de Colombia?', a: 'Sí. Si dejas marcada la opción, las cuotas que caen en festivo pasan al siguiente día de cobro. Lo mismo con los domingos.' },
+    { q: '¿Guarda mis datos?', a: 'No. La cuenta se hace en tu navegador y no se envía a ningún lado.' },
+];
+const app = { '@type': 'WebApplication', name: 'Calculadora de préstamos', url: new URL('/calculadora-de-prestamos/', Astro.site).href, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'es-CO', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'COP' } };
+const field = 'mt-1.5 h-13 w-full rounded-2xl border border-muted-foreground bg-field px-4 text-base font-semibold text-foreground';
+---
+<Base trail={trail} faq={faq} schema={[app]}>
+    <section class="wrap py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5 max-w-3xl">Calculadora de préstamos y cuotas</h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted-foreground">Escribe el monto, el interés y las cuotas. Te damos el valor de cada pago, el total y las fechas, sin domingos ni festivos.</p>
+        <div class="mt-9 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <form id="calc" class="grid content-start gap-5 rounded-[28px] bg-card p-6 sm:grid-cols-2 sm:p-8" novalidate>
+                <label class="font-semibold sm:col-span-2">Monto del préstamo<input name="monto" inputmode="numeric" autocomplete="off" value="500.000" class={field} aria-describedby="calc-error" /></label>
+                <label class="font-semibold">Interés total (%)<input name="tasa" inputmode="decimal" autocomplete="off" value="10" class={field} aria-describedby="calc-error" /></label>
+                <label class="font-semibold">Número de cuotas<input name="cuotas" inputmode="numeric" autocomplete="off" value="24" class={field} aria-describedby="calc-error" /></label>
+                <label class="font-semibold">Frecuencia<select name="frecuencia" class={field}><option value="diario">Diario</option><option value="semanal">Semanal</option><option value="quincenal">Quincenal</option><option value="mensual">Mensual</option></select></label>
+                <label class="font-semibold">Fecha del préstamo<input name="inicio" type="date" class={field} /></label>
+                <label class="font-semibold sm:col-span-2">Redondear la cuota a<select name="redondeo" class={field}><option value="1">Sin redondeo</option><option value="100">$ 100</option><option value="500">$ 500</option><option value="1000" selected>$ 1.000</option></select></label>
+                <label class="flex min-h-11 items-center gap-3 font-semibold"><input name="domingos" type="checkbox" checked class="size-5 accent-primary" />No cobrar domingos</label>
+                <label class="flex min-h-11 items-center gap-3 font-semibold"><input name="festivos" type="checkbox" checked class="size-5 accent-primary" />No cobrar festivos</label>
+                <p id="calc-error" role="alert" class="min-h-6 font-semibold text-danger sm:col-span-2"></p>
+            </form>
+            <div class="flex flex-col gap-5 rounded-[28px] bg-hero p-6 text-hero-foreground sm:p-8">
+                <div aria-live="polite" class="flex flex-col gap-5">
+                    <div><p class="text-hero-muted">Cuota</p><p data-out="cuota" class="font-display text-[clamp(40px,7vw,56px)] font-bold leading-tight tracking-tight tabular-nums">$ 23.000</p></div>
+                    <dl class="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-hero-line pt-5">
+                        {[['total', 'Total a pagar', '$ 550.000'], ['interes', 'Interés', '$ 50.000'], ['ultima', 'Última cuota', '$ 21.000'], ['fin', 'Termina el', '…']].map(([key, label, value]) => <div><dt class="text-sm text-hero-muted">{label}</dt><dd data-out={key} class="font-display text-lg font-bold tabular-nums">{value}</dd></div>)}
+                    </dl>
+                    <p data-out="saltos" class="min-h-10 text-sm text-hero-muted"></p>
+                </div>
+                <a data-share href="https://wa.me/" target="_blank" rel="noopener" class="btn mt-auto bg-accent text-accent-foreground">Compartir por WhatsApp</a>
+            </div>
+        </div>
+        <details class="mt-4 rounded-[28px] bg-card p-6 sm:p-8"><summary class="cursor-pointer font-display text-lg font-bold">Ver el calendario de pagos</summary><ol data-out="plan" class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"></ol></details>
+        <noscript><p class="mt-4 rounded-2xl bg-card p-5">La calculadora necesita JavaScript. Abajo está la fórmula para hacer la cuenta a mano.</p></noscript>
+    </section>
+    <div class="wrap max-w-3xl! py-8"><div class="prose">
+        <h2>Cómo se hace la cuenta</h2>
+        <blockquote><strong>Total = monto × (1 + interés)</strong><br /><strong>Cuota = total ÷ número de cuotas</strong></blockquote>
+        <p>Con $ 500.000, 10 % de interés y 24 cuotas, el total es $ 550.000 y la cuota $ 22.917. Redondeada a $ 1.000 queda en $ 23.000, y la última baja a $ 21.000 para cerrar exacto.</p>
+        <h2>Por qué importa la fecha final</h2>
+        <p>Un préstamo diario de 24 cuotas casi nunca termina en 24 días. Los domingos y festivos corren el calendario, y conviene decirle al cliente la fecha verdadera desde el principio. En la guía sobre <a href="/guias/como-calcular-cuotas-de-un-prestamo/">cómo calcular las cuotas de un préstamo</a> está el paso a paso.</p>
+        <h2>De la cuenta al cobro</h2>
+        <p>Cobro Fácil hace este mismo cálculo al crear cada crédito y después lleva los pagos, los atrasos y la ruta. Mira cómo funcionan los <a href="/funciones/creditos-y-cuotas/">créditos y cuotas en la app</a>.</p>
+    </div></div>
+    <Faq items={faq} title="Preguntas sobre la calculadora" />
+    <Related ids={['guias/como-calcular-cuotas-de-un-prestamo', 'funciones/creditos-y-cuotas', 'control-de-prestamos-en-excel']} />
+    <CtaBand title="Deja de sacar cuentas a mano" />
+</Base>
+<script>
+    import { dateKey, parseDate, schedule } from '../lib/loan.js';
+
+    const money = (value: number) => `$ ${Math.round(value).toLocaleString('es-CO')}`;
+    const day = (key: string, style: Intl.DateTimeFormatOptions) => parseDate(key).toLocaleDateString('es-CO', style).replaceAll('.', '');
+    const digits = (value: unknown) => Number(String(value ?? '').replace(/\D/g, ''));
+
+    function setup() {
+        const form = document.querySelector<HTMLFormElement>('#calc');
+        if (!form || form.dataset.ready) return;
+        form.dataset.ready = 'true';
+        const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+        const share = document.querySelector<HTMLAnchorElement>('[data-share]')!;
+        const start = form.elements.namedItem('inicio') as HTMLInputElement;
+        const amount = form.elements.namedItem('monto') as HTMLInputElement;
+        if (!start.value) start.value = dateKey(new Date());
+
+        const update = () => {
+            const data = new FormData(form);
+            const monto = digits(data.get('monto'));
+            const tasa = Number(String(data.get('tasa')).trim().replace(',', '.') || NaN);
+            const cuotas = Number(String(data.get('cuotas')).trim());
+            const error = monto < 1000 || monto > 1e10 ? 'Escribe un monto desde $ 1.000.'
+                : !(tasa >= 0 && tasa <= 1000) ? 'Escribe el interés en porcentaje, por ejemplo 10.'
+                : !(Number.isInteger(cuotas) && cuotas >= 1 && cuotas <= 400) ? 'Las cuotas van de 1 a 400.'
+                : !start.value ? 'Elige la fecha del préstamo.' : '';
+            document.querySelector('#calc-error')!.textContent = error;
+            for (const [name, bad] of [['monto', 'monto'], ['tasa', 'interés'], ['cuotas', 'cuotas van']]) (form.elements.namedItem(name) as HTMLInputElement).setAttribute('aria-invalid', String(error.includes(bad)));
+            if (error) return;
+
+            const plan = schedule({ monto, tasa, cuotas, frecuencia: String(data.get('frecuencia')), inicio: start.value, redondeo: Number(data.get('redondeo')), offDays: data.has('domingos') ? [0] : [], skipHolidays: data.has('festivos') });
+            // Con pocas cuotas y mucho redondeo las últimas pueden quedar en cero: esas no se muestran.
+            const rows = plan.cuotas.filter((c: { valor: number }) => c.valor > 0);
+            const last = rows.at(-1)!;
+            const values: Record<string, string> = {
+                cuota: money(rows[0].valor), total: money(plan.total), interes: money(plan.interes), ultima: money(last.valor),
+                fin: day(last.fecha, { day: 'numeric', month: 'short', year: 'numeric' }),
+                saltos: rows.length < cuotas ? `Con ese redondeo el préstamo se paga en ${rows.length} cuotas.` : plan.saltos.length ? `Se saltan ${plan.saltos.length} ${plan.saltos.length === 1 ? 'día' : 'días'} entre domingos y festivos.` : '',
+            };
+            for (const [key, value] of Object.entries(values)) out(key).textContent = value;
+            out('plan').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
+                const item = document.createElement('li');
+                item.className = 'flex justify-between gap-3 rounded-2xl bg-muted px-4 py-3 text-sm';
+                const date = document.createElement('span'); date.textContent = `${c.n}. ${day(c.fecha, { weekday: 'short', day: 'numeric', month: 'short' })}`;
+                const value = document.createElement('b'); value.className = 'tabular-nums'; value.textContent = money(c.valor);
+                item.append(date, value);
+                return item;
+            }));
+            const text = `Préstamo de ${money(plan.monto)}\nTotal: ${values.total}\n${rows.length} cuotas de ${values.cuota}${last.valor !== rows[0].valor ? ` (la última de ${values.ultima})` : ''}\nTermina el ${values.fin}\n\nCalculado en cobrofacil.co/calculadora-de-prestamos/`;
+            share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        };
+        amount.addEventListener('input', () => { const value = digits(amount.value); amount.value = value ? value.toLocaleString('es-CO') : ''; });
+        form.addEventListener('input', update);
+        form.addEventListener('submit', (event) => event.preventDefault());
+        update();
+    }
+    document.addEventListener('astro:page-load', setup);
+</script>

@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+// Captura real de la app (datos de prueba) en un marco. `eager` solo para la que se ve al abrir la página.
+const { src, alt, eager = false, class: className } = Astro.props;
+---
+<div class:list={['mx-auto w-full max-w-[300px] overflow-hidden rounded-[38px] border-[7px] border-hero bg-hero', className]}>
+    <Image src={src} alt={alt} widths={[286, 429, 572]} sizes="286px" width={572} quality={62} format="webp" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} class="block h-auto w-full rounded-[31px]" />
+</div>

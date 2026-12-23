@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+---
+<Base title="Página no encontrada | Cobro Fácil" description="La página que buscas no existe o cambió de dirección." noindex>
+    <section class="wrap py-14">
+        <h1 class="h1">No encontramos esta página</h1>
+        <p class="mt-4 max-w-xl text-lg text-muted-foreground">Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.</p>
+        <div class="mb-12 mt-7 flex flex-wrap gap-3"><a href="/" class="btn btn-primary">Ir al inicio</a><a href="/guias/" class="btn btn-soft">Ver las guías</a></div>
+        <FeatureGrid level="h2" />
+    </section>
+</Base>

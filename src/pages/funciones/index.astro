@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import Phone from '../../components/Phone.astro';
+import Related from '../../components/Related.astro';
+import { included } from '../../site.js';
+import enVivo from '../../assets/app/cobradores-en-vivo.png';
+const trail = [['/funciones/', 'Funciones']];
+---
+<Base trail={trail} type="CollectionPage" product>
+    <section class="wrap py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5 max-w-3xl">Todo lo que hace Cobro Fácil</h1>
+        <p class="mb-9 mt-4 max-w-2xl text-lg text-muted-foreground">Desde que buscas la cédula de un cliente hasta que el cobrador entrega la plata. Entra a cada función para ver cómo trabaja.</p>
+        <FeatureGrid level="h2" />
+    </section>
+    <section class="wrap grid items-center gap-10 py-10 md:grid-cols-[1fr_300px]">
+        <div><h2 class="h2">También incluye</h2><ul class="mt-6 grid gap-3.5 sm:grid-cols-2">{included.map((item) => <li class="flex gap-2.5"><span class="icon-[solar--check-circle-linear] mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul></div>
+        <Phone src={enVivo} alt="Mapa de cobradores en vivo en Cobro Fácil con filtros por ruta" />
+    </section>
+    <Related ids={['software-para-prestamistas', 'app-para-cobradores', 'control-de-prestamos-en-excel']} title="Mira cómo se usa" />
+    <CtaBand />
+</Base>

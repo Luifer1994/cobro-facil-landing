@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PriceCard from '../components/PriceCard.astro';
+import { price } from '../site.js';
+const trail = [['/precio/', 'Precio']];
+const per = (n) => `$\u00a0${Math.round(price.value / n).toLocaleString('es-CO')}`;
+const faq = [
+    { q: '¿Cuánto vale Cobro Fácil al mes?', a: `${price.label} pesos al mes por negocio, con todas las funciones incluidas.` },
+    { q: '¿Se paga más por cada cobrador?', a: 'No. Puedes crear los cobradores, supervisores y administradores que necesites por el mismo valor.' },
+    { q: '¿Hay planes o funciones que se pagan aparte?', a: 'No. Hay un solo precio y todos los negocios tienen lo mismo.' },
+    { q: '¿Hay límite de clientes o créditos?', a: 'No. Registra todos los clientes, rutas y créditos que tengas.' },
+    { q: '¿Cómo pido el acceso?', a: 'Por WhatsApp. Creamos tu negocio y te entregamos el usuario de administrador.' },
+];
+---
+<Base trail={trail} faq={faq} product>
+    <section class="wrap py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5 max-w-3xl">Un precio: {price.label} al mes, <span class="text-primary">todo incluido</span></h1>
+        <p class="mb-9 mt-4 max-w-2xl text-lg text-muted-foreground">Sin planes que comparar. Cada negocio recibe la app completa, con cobradores, rutas, clientes y créditos sin límite.</p>
+        <PriceCard />
+    </section>
+    <section class="wrap py-10">
+        <h2 class="h2">Entre más grande el equipo, menos pesa</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted-foreground">El valor es por negocio. Así queda repartido entre los cobradores que tengas:</p>
+        <dl class="mt-7 grid gap-4 sm:grid-cols-3">{[1, 4, 10].map((n) => <div class="flex flex-col-reverse justify-end gap-1 rounded-3xl bg-card p-6"><dt class="text-muted-foreground">{n === 1 ? 'con 1 cobrador' : `por cada uno, con ${n} cobradores`}</dt><dd class="font-display text-3xl font-bold tabular-nums">{per(n)}</dd></div>)}</dl>
+    </section>
+    <section class="wrap py-10"><h2 class="h2">Lo que tienes desde el primer día</h2><div class="mt-7"><FeatureGrid /></div></section>
+    <Faq items={faq} title="Preguntas sobre el precio" />
+    <CtaBand />
+</Base>

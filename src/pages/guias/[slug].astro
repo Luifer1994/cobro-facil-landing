@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import Related from '../../components/Related.astro';
+
+export async function getStaticPaths() {
+    return (await getCollection('guias')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const trail = [['/guias/', 'Guías'], [`/guias/${entry.id}/`, data.h1.replace(/:.*/, '')]];
+const date = data.updated ?? data.published;
+---
+<Base title={data.title} description={data.description} ogAlt={data.h1} trail={trail} faq={data.faq} guide={data}>
+    <article class="wrap max-w-3xl! py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5">{data.h1}</h1>
+        <p class="mt-4 text-sm text-muted-foreground">Equipo de Cobro Fácil · <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('es-CO', { dateStyle: 'long', timeZone: 'UTC' })}</time> · {data.minutes} minutos de lectura</p>
+        <nav class="mt-7 rounded-3xl bg-card p-6" aria-label="Contenido de la guía"><p class="font-display font-bold">En esta guía</p><ul class="mt-2">{toc.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{h.text}</a></li>)}</ul></nav>
+        <div class="prose mt-9"><Content /></div>
+    </article>
+    {data.faq.length > 0 && <Faq items={data.faq} />}
+    <Related ids={data.related} />
+    <CtaBand />
+</Base>

@@ -1,11 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
-import { c } from '../content.js';
+import { price, whatsapp } from '../site.js';
+import { legal } from '../legal/index.js';
+const by = (a, b) => a.data.order - b.data.order;
+const paginas = (await getCollection('paginas')).sort(by);
+const guias = (await getCollection('guias')).sort(by);
+const link = (p) => [`/${p.id}/`, p.data.nav];
+const columns = [
+    ['Funciones', paginas.filter((p) => p.id.startsWith('funciones/')).map(link)],
+    ['Producto', [['/precio/', 'Precio'], ...paginas.filter((p) => !p.id.startsWith('funciones/')).map(link), ['/calculadora-de-prestamos/', 'Calculadora de préstamos'], ['/preguntas-frecuentes/', 'Preguntas frecuentes']]],
+    ['Guías', guias.map((g) => [`/guias/${g.id}/`, g.data.h1.replace(/:.*/, '')])],
+    ['Legal', Object.values(legal).map((d) => [d.path, d.title])],
+];
 ---
 <footer class="bg-hero text-hero-foreground">
-    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-[max(16px,env(safe-area-inset-left))] py-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
-        <Logo white />
-        <p class="max-w-2xl text-sm text-hero-muted">{c.footer}</p>
-        <p class="text-sm text-hero-muted">© {new Date().getFullYear()} Cobro Fácil · cobrofacil.co</p>
+    <div class="wrap flex flex-col gap-10 py-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
+        <div class="flex flex-wrap items-center justify-between gap-5">
+            <Logo white />
+            <p class="text-sm text-hero-muted">{price.label} al mes, todo incluido · <a href={whatsapp.link()} target="_blank" rel="noopener" class="font-bold text-white underline underline-offset-4">WhatsApp {whatsapp.label}</a></p>
+        </div>
+        <nav class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" aria-label="Pie de página">
+            {columns.map(([title, links]) => (
+                <div><p class="font-display font-bold">{title}</p><ul class="mt-2 flex flex-col">{links.map(([href, label]) => <li><a href={href} class="block py-1.5 text-sm text-hero-muted hover:text-white">{label}</a></li>)}</ul></div>
+            ))}
+        </nav>
+        <div class="flex flex-col gap-2 border-t border-hero-line pt-6 text-sm text-hero-muted">
+            <p class="max-w-3xl">Cobro Fácil es un software. No presta dinero ni cobra deudas. Cada negocio responde por sus créditos, sus cobros y las normas que le aplican.</p>
+            <p>© {new Date().getFullYear()} Cobro Fácil · cobrofacil.co</p>
+        </div>
     </div>
 </footer>

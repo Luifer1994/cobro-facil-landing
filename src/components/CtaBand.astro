@@ -1,0 +1,15 @@
+---
+import { cta, price, whatsapp } from '../site.js';
+const { title = 'Pon tu cartera al día', message } = Astro.props;
+---
+<section class="wrap py-14">
+    <div class="relative flex flex-col items-start gap-5 overflow-hidden rounded-[28px] bg-hero p-7 text-hero-foreground sm:p-11">
+        <span class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full border-[30px] border-accent opacity-[.12]" aria-hidden="true"></span>
+        <h2 class="h2 relative">{title}</h2>
+        <p class="relative max-w-xl text-lg text-hero-muted">Escríbenos, creamos tu negocio y te entregamos el acceso. {price.label} al mes con todo incluido.</p>
+        <div class="relative flex flex-wrap gap-3">
+            <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn bg-accent text-accent-foreground">{cta} por WhatsApp</a>
+            <a href="/precio/" class="btn text-white ring-[1.5px] ring-inset ring-hero-muted">Ver qué incluye</a>
+        </div>
+    </div>
+</section>

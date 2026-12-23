@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+const items = (await getCollection('paginas')).filter((p) => p.id.startsWith('funciones/')).sort((a, b) => a.data.order - b.data.order);
+const { level: Heading = 'h3' } = Astro.props;
+---
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(({ id, data }) => (
+    <li class="relative flex flex-col gap-3 rounded-3xl bg-card p-6"><span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[data.icon, 'size-6']} /></span><Heading class="font-display text-lg font-bold"><a href={`/${id}/`} class="after:absolute after:inset-0 after:rounded-3xl hover:underline">{data.nav}</a></Heading><p class="text-muted-foreground">{data.summary}</p></li>
+))}</ul>

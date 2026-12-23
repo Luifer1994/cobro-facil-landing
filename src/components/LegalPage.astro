@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { LEGAL_DATE, LEGAL_VERSION, legal } from '../legal/index.js';
+const { doc: key } = Astro.props;
+const doc = legal[key];
+const trail = [[doc.path, doc.title]];
+const date = new Date(LEGAL_DATE).toLocaleDateString('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base trail={trail}>
+    <article class="wrap max-w-3xl! py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5">{doc.title}</h1>
+        <p class="mt-3 text-sm text-muted-foreground">Versión {LEGAL_VERSION} · <time datetime={LEGAL_DATE}>{date}</time></p>
+        <div class="prose mt-8">
+            <p>{doc.intro}</p>
+            {doc.sections.map((s) => <><h2>{s.title}</h2>{s.paragraphs.map((p) => <p>{p}</p>)}{s.items.length > 0 && <ul>{s.items.map((i) => <li>{i}</li>)}</ul>}{s.footer && <p>{s.footer}</p>}</>)}
+        </div>
+    </article>
+</Base>

@@ -1,17 +1,18 @@
-<button type="button" data-theme-toggle class="grid size-11 place-items-center rounded-full bg-card" aria-label="Cambiar tema">
+<button type="button" data-theme-toggle class="grid size-11 shrink-0 place-items-center rounded-full bg-card" aria-label="Cambiar entre tema claro y oscuro">
     <span class="icon-[solar--moon-linear] size-5 dark:hidden" aria-hidden="true"></span>
     <span class="icon-[solar--sun-2-linear] hidden size-5 dark:block" aria-hidden="true"></span>
 </button>
 <script>
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-            const dark = !document.documentElement.classList.contains('dark');
-            document.documentElement.classList.toggle('dark', dark);
-            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-            try {
-                const ui = JSON.parse(localStorage.getItem('cf:ui') || '{}');
-                localStorage.setItem('cf:ui', JSON.stringify({ ...ui, themeMode: dark ? 'dark' : 'light' }));
-            } catch {}
-        }),
-    );
+    // Un solo oyente en el documento: sigue vivo cuando se cambia de página sin recargar.
+    document.addEventListener('click', (event) => {
+        if (!(event.target as Element).closest('[data-theme-toggle]')) return;
+        const root = document.documentElement;
+        const dark = !root.classList.contains('dark');
+        root.classList.toggle('dark', dark);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        try {
+            const ui = JSON.parse(localStorage.getItem('cf:ui') || '{}');
+            localStorage.setItem('cf:ui', JSON.stringify({ ...ui, themeMode: dark ? 'dark' : 'light' }));
+        } catch {}
+    });
 </script>

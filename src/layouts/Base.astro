@@ -1,20 +1,29 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import sans from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import display from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { defaultDescription, name } from '../site.js';
+import { ogSlug, pages } from '../lib/pages.js';
+import { article, breadcrumbs, faqPage, graph, organization, software, webPage, website } from '../lib/schema.js';
 
-const { title = 'Cobro Fácil · App de cobro diario para negocios de préstamos', description = 'Presta, cobra y cuadra caja sin cuaderno. Cuotas automáticas, rutas ordenadas por cercanía, cobradores en vivo, modo sin internet y liquidación diaria.' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-        { '@type': 'Organization', name: 'Cobro Fácil', url: Astro.site?.href, logo: new URL('/icon-512.png', Astro.site).href },
-        {
-            '@type': 'SoftwareApplication', name: 'Cobro Fácil', operatingSystem: 'Android, iOS, Web', applicationCategory: 'FinanceApplication', areaServed: 'Colombia', inLanguage: 'es-CO',
-            offers: [{ '@type': 'Offer', name: 'Básico', price: 49900, priceCurrency: 'COP' }, { '@type': 'Offer', name: 'Pro', price: 119900, priceCurrency: 'COP' }, { '@type': 'Offer', name: 'Empresa', price: 249900, priceCurrency: 'COP' }],
-        },
-    ],
-};
+/**
+ * Cabeza de todas las páginas: título, descripción, canónica, imagen para compartir y datos estructurados.
+ * `trail`: migas [[ruta, texto]…] · `faq`: [{ q, a }] · `guide`: { published, updated } si es una guía ·
+ * `product`: suma el software con su precio · `schema`: nodos extra · `type`: tipo de página de schema.org.
+ */
+const path = Astro.url.pathname;
+const preset = pages[path] ?? {};
+const { title = preset.title, description = preset.description ?? defaultDescription, ogAlt = preset.og ?? title, trail = [], faq = [], guide, product = false, schema = [], type = 'WebPage', noindex = false } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(`/og/${noindex ? 'inicio' : ogSlug(path)}.png`, Astro.site).href;
+const jsonLd = graph(
+    organization, website, webPage({ path, title, description, image, type }),
+    product && software, trail.length > 0 && breadcrumbs(trail), faq.length > 0 && faqPage(faq),
+    guide && article({ path, title: ogAlt, description, image, published: guide.published.toISOString(), updated: guide.updated?.toISOString() }), schema,
+);
 ---
 
 <!doctype html>
@@ -24,33 +33,51 @@ const jsonLd = {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:type" content="website" />
+        <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+        {!noindex && <link rel="canonical" href={canonical} />}
+        <meta property="og:type" content={guide ? 'article' : 'website'} />
+        <meta property="og:site_name" content={name} />
         <meta property="og:locale" content="es_CO" />
+        <meta property="og:url" content={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${name}: ${ogAlt}`} />
+        {guide && <meta property="article:published_time" content={guide.published.toISOString()} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon-32.png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
         <meta name="theme-color" content="#0c3a2b" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" />
         <script is:inline>
-            // Claro por defecto, como la app. Solo es oscuro si la persona lo eligió.
-            try {
-                const dark = JSON.parse(localStorage.getItem('cf:ui') || '{}').themeMode === 'dark';
-                document.documentElement.classList.toggle('dark', dark);
-                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-            } catch {}
+            // Claro por defecto, como la app. Solo es oscuro si la persona lo eligió. Al cambiar de página sin recargar,
+            // el documento nuevo llega sin tema: se le pone antes de mostrarlo.
+            (() => {
+                const apply = (root) => {
+                    try {
+                        const dark = JSON.parse(localStorage.getItem('cf:ui') || '{}').themeMode === 'dark';
+                        root.classList.toggle('dark', dark);
+                        root.dataset.theme = dark ? 'dark' : 'light';
+                    } catch {}
+                };
+                apply(document.documentElement);
+                document.addEventListener('astro:before-swap', (event) => apply(event.newDocument.documentElement));
+            })();
         </script>
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+        <ClientRouter />
     </head>
-    <body class="min-h-dvh bg-background text-foreground antialiased">
+    <body class="flex min-h-dvh flex-col bg-background text-foreground antialiased">
+        <a href="#contenido" class="sr-only z-50 rounded-full bg-foreground px-5 py-3 font-bold text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
         <SiteHeader />
-        <main><slot /></main>
+        <main id="contenido" tabindex="-1" class="flex-1 outline-none"><slot /></main>
         <SiteFooter />
     </body>
 </html>

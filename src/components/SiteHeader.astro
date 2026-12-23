@@ -1,16 +1,34 @@
 ---
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { c, site } from '../content.js';
+import { appUrl, cta, nav, whatsapp } from '../site.js';
+const path = Astro.url.pathname;
+const current = (href) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
-<header class="sticky top-0 z-30 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-    <div class="mx-auto flex h-18 max-w-6xl items-center gap-4 px-[max(16px,env(safe-area-inset-left))]">
-        <a href="/" aria-label="Cobro Fácil, inicio"><Logo /></a>
-        <nav class="ml-6 hidden gap-6 text-sm font-semibold text-muted-foreground lg:flex">{c.nav.map(([href, label]) => <a href={href} class="hover:text-foreground">{label}</a>)}</nav>
-        <div class="ml-auto flex items-center gap-2">
-            <ThemeToggle />
-            <a href={`${site.appUrl}/login`} class="hidden h-11 items-center rounded-full px-4 text-sm font-bold sm:flex">{c.login}</a>
-            <a href={site.contactUrl} target="_blank" rel="noopener" class="flex h-11 items-center rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground">{c.cta}</a>
+<header class="sticky top-0 z-30 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+    <div class="wrap flex h-18 items-center gap-2 sm:gap-4">
+        <a href="/" aria-label="Cobro Fácil, inicio" class="shrink-0"><Logo size={30} /></a>
+        <nav class="ml-4 hidden gap-1 text-sm font-semibold text-muted-foreground lg:flex" aria-label="Principal">
+            {nav.map(([href, label]) => <a href={href} aria-current={current(href)} class="rounded-full px-3 py-2.5 hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground">{label}</a>)}
+        </nav>
+        <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <span class="hidden sm:block"><ThemeToggle /></span>
+            <a href={`${appUrl}/login`} class="hidden h-11 items-center rounded-full px-4 text-sm font-bold sm:flex">Entrar</a>
+            <a href={whatsapp.link()} target="_blank" rel="noopener" class="flex h-11 items-center whitespace-nowrap rounded-full bg-primary px-3.5 text-sm font-bold text-primary-foreground hover:bg-primary-hover sm:px-5"><span class="max-[430px]:hidden">{cta}</span><span class="min-[431px]:hidden">WhatsApp</span></a>
+            <details class="lg:hidden" data-menu>
+                <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-card [&::-webkit-details-marker]:hidden" aria-label="Menú"><span class="icon-[solar--hamburger-menu-linear] size-5" aria-hidden="true"></span></summary>
+                <nav class="absolute inset-x-3 top-full flex flex-col rounded-3xl bg-card p-3 shadow-pop" aria-label="Menú">
+                    {nav.map(([href, label]) => <a href={href} aria-current={current(href)} class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted aria-[current]:bg-primary-soft aria-[current]:text-primary-soft-foreground">{label}</a>)}
+                    <a href={`${appUrl}/login`} class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted">Entrar a la app</a>
+                    <span class="mt-1 flex items-center justify-between border-t border-border px-4 pt-3 font-semibold sm:hidden">Tema <ThemeToggle /></span>
+                </nav>
+            </details>
         </div>
     </div>
 </header>
+<script>
+    // El menú del celular se cierra con Escape o al tocar afuera. Al cambiar de página llega cerrado.
+    const close = (focus = false) => document.querySelectorAll<HTMLDetailsElement>('[data-menu][open]').forEach((menu) => { menu.open = false; if (focus) menu.querySelector('summary')?.focus(); });
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && close(true));
+    document.addEventListener('click', (event) => { if (!(event.target as Element).closest('[data-menu]')) close(); });
+</script>

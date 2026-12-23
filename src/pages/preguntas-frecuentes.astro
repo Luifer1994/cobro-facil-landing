@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Related from '../components/Related.astro';
+import { price } from '../site.js';
+const trail = [['/preguntas-frecuentes/', 'Preguntas frecuentes']];
+const groups = [
+    ['Precio y registro', [
+        { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio, con todo incluido y sin límite de cobradores, rutas, clientes o créditos.` },
+        { q: '¿Cómo registro mi negocio?', a: 'Escríbenos por WhatsApp con el nombre del negocio, tu documento, tu celular y tu correo. Lo creamos y te entregamos el acceso de administrador.' },
+        { q: '¿Cobro Fácil presta dinero?', a: 'No. Es un software para negocios que prestan su propio dinero. No entregamos créditos, no recibimos pagos y no cobramos deudas.' },
+    ]],
+    ['En la calle', [
+        { q: '¿Funciona sin internet?', a: 'Sí. El cobrador puede cobrar, prestar dentro de los topes, registrar clientes y anotar gastos sin señal. Todo sube solo cuando vuelve la conexión.' },
+        { q: '¿En qué celulares funciona?', a: 'En Android y iPhone, y también en tabletas y computadores.' },
+        { q: '¿Cómo recibe el cliente su recibo?', a: 'El cobrador lo manda por WhatsApp después de cobrar, con el valor pagado, el saldo y la fecha de la próxima cuota.' },
+        { q: '¿Qué pasa si el cobrador pierde el celular?', a: 'Lo que ya se sincronizó está seguro y se ve desde otro celular. Lo que no alcanzó a subir se pierde, por eso conviene sincronizar cada vez que haya señal.' },
+    ]],
+    ['Créditos y caja', [
+        { q: '¿Puedo cobrar semanal, quincenal o mensual?', a: 'Sí. También a diario o cada cierto número de días.' },
+        { q: '¿Se saltan los festivos?', a: 'Sí, si lo activas. La app conoce los festivos de Colombia y también puedes marcar qué días de la semana no se cobra.' },
+        { q: '¿Qué pasa cuando un cliente se atrasa?', a: 'Lo vencido se suma a la cuota de hoy y el cliente cambia de estado. Tú defines desde cuántas cuotas vencidas está en mora.' },
+        { q: '¿Se puede borrar un pago?', a: 'No. Se anula con un motivo y queda marcado en el historial, para que siempre se sepa qué pasó.' },
+    ]],
+    ['Seguridad y datos', [
+        { q: '¿Otros negocios pueden ver mis clientes?', a: 'No. Cada negocio tiene su propia base de datos.' },
+        { q: '¿Puedo decidir qué ve cada empleado?', a: 'Sí. Creas roles con los permisos que quieras. Un cobrador ve solo sus rutas.' },
+        { q: '¿Quién responde por los créditos y los cobros?', a: 'Cada negocio. Cobro Fácil presta el software y el negocio decide sus condiciones, sus cobros y cómo cumple las normas que le aplican.' },
+    ]],
+];
+---
+<Base trail={trail} faq={groups.flatMap(([, items]) => items)}>
+    <section class="wrap max-w-3xl! pt-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5">Preguntas frecuentes</h1>
+        <p class="mt-4 text-lg text-muted-foreground">Lo que más nos preguntan antes de empezar. Si falta la tuya, escríbenos por WhatsApp.</p>
+    </section>
+    <div class="[&>section]:py-7">{groups.map(([title, items]) => <Faq title={title} items={items} />)}</div>
+    <Related ids={['precio', 'funciones', 'guias']} />
+    <CtaBand />
+</Base>
