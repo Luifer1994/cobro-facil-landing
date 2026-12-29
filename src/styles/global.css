@@ -273,6 +273,10 @@
   .wrap { margin-inline: auto; max-width: 72rem; padding-inline: max(16px, env(safe-area-inset-left)); }
   .h1 { font-family: var(--font-display); font-size: clamp(34px, 5.4vw, 56px); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
   .h2 { font-family: var(--font-display); font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+  .field { margin-top: 6px; height: 52px; width: 100%; border-radius: 16px; border: 1px solid var(--muted-foreground); background: var(--field); padding-inline: 16px; font-size: 16px; font-weight: 600; color: var(--foreground); }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  /* Hoja para imprimir (tarjeta y recibo): siempre blanca, también con el tema oscuro. */
+  .paper { border-radius: 20px; background: #fff; color: #1a1a1a; padding: 22px; }
   .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 12px 26px; font-weight: 700; text-align: center; }
   .btn-primary { background: var(--primary); color: var(--primary-foreground); }
   .btn-primary:hover { background: var(--primary-hover); }
@@ -301,3 +305,12 @@
 /* Cambio de página sin recarga (ClientRouter de Astro): un fundido corto, y nada si la persona pide menos movimiento. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* En las páginas con una hoja (data-print) solo se imprime la hoja. */
+@media print {
+  @page { margin: 12mm; }
+  html:has([data-print]), body:has([data-print]) { background: #fff !important; }
+  body:has([data-print]) :not(:has([data-print])):not([data-print]):not([data-print] *) { display: none !important; }
+  body:has([data-print]) :has([data-print]) { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  [data-print] { max-width: 150mm; margin-inline: auto !important; padding: 0 !important; border-radius: 0; }
+}

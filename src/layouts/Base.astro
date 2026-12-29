@@ -81,3 +81,6 @@ const jsonLd = graph(
         <SiteFooter />
     </body>
 </html>
+<script>
+    document.addEventListener('click', (event) => { if ((event.target as Element).closest('[data-do-print]')) window.print(); });
+</script>

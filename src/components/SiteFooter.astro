@@ -9,7 +9,8 @@ const guias = (await getCollection('guias')).sort(by);
 const link = (p) => [`/${p.id}/`, p.data.nav];
 const columns = [
     ['Funciones', paginas.filter((p) => p.id.startsWith('funciones/')).map(link)],
-    ['Producto', [['/precio/', 'Precio'], ...paginas.filter((p) => !p.id.startsWith('funciones/')).map(link), ['/calculadora-de-prestamos/', 'Calculadora de préstamos'], ['/preguntas-frecuentes/', 'Preguntas frecuentes']]],
+    ['Producto', [['/precio/', 'Precio'], ...paginas.filter((p) => !p.id.startsWith('funciones/') && !p.data.download).map(link), ['/preguntas-frecuentes/', 'Preguntas frecuentes']]],
+    ['Herramientas gratis', [['/calculadora-de-prestamos/', 'Calculadora de préstamos'], ['/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario'], ['/recibo-de-pago-de-prestamo/', 'Recibo de pago'], ...paginas.filter((p) => p.data.download).map(link)]],
     ['Guías', guias.map((g) => [`/guias/${g.id}/`, g.data.h1.replace(/:.*/, '')])],
     ['Legal', Object.values(legal).map((d) => [d.path, d.title])],
 ];
@@ -20,7 +21,7 @@ const columns = [
             <Logo white />
             <p class="text-sm text-hero-muted">{price.label} al mes, todo incluido · <a href={whatsapp.link()} target="_blank" rel="noopener" class="font-bold text-white underline underline-offset-4">WhatsApp {whatsapp.label}</a></p>
         </div>
-        <nav class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" aria-label="Pie de página">
+        <nav class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5" aria-label="Pie de página">
             {columns.map(([title, links]) => (
                 <div><p class="font-display font-bold">{title}</p><ul class="mt-2 flex flex-col">{links.map(([href, label]) => <li><a href={href} class="block py-1.5 text-sm text-hero-muted hover:text-white">{label}</a></li>)}</ul></div>
             ))}

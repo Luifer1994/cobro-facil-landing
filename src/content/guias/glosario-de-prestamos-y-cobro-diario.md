@@ -4,6 +4,7 @@ description: "Qué significa cartera, base, ruta, liquidar, renovar, mora, pagad
 h1: Glosario de préstamos y cobro diario
 summary: Las palabras del negocio, de la base al pagadiario, explicadas en simple.
 published: 2026-12-23
+updated: 2026-12-29
 minutes: 4
 order: 7
 related: [software-para-prestamistas, guias/como-liquidar-a-un-cobrador, guias/como-calcular-cuotas-de-un-prestamo]
@@ -41,7 +42,7 @@ Estas son las palabras que más se usan en un negocio de crédito por cuotas en 
 
 **Liquidar.** Cuadrar al final del día lo que el cobrador debe entregar. La cuenta está en la [guía para liquidar a un cobrador](/guias/como-liquidar-a-un-cobrador/).
 
-**Tarjeta.** El cartón donde se marcan los pagos. Hoy lo reemplaza el recibo por WhatsApp.
+**Tarjeta.** El cartón donde se marcan los pagos. Puedes [hacer una gratis](/tarjeta-de-cobro-diario/) o cambiarla por el recibo por WhatsApp.
 
 ## De la cartera
 
@@ -61,4 +62,4 @@ Estas son las palabras que más se usan en un negocio de crédito por cuotas en 
 
 **Gota a gota.** Nombre popular de los préstamos informales de pago diario. En las noticias suele aparecer unido a cobros abusivos y amenazas, prácticas que Cobro Fácil no permite en sus [términos y condiciones](/terminos-y-condiciones/).
 
-**Paga diario, cobra diario o cobro diario.** Formas de nombrar el mismo sistema de cuotas de cada día.
+**Paga diario, cobra diario o cobro diario.** Formas de nombrar el mismo sistema de cuotas de cada día. Mira cómo se lleva con una [app para paga diario](/app-para-paga-diario/).

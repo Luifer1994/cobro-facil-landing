@@ -6,6 +6,7 @@ import Faq from '../components/Faq.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import Phone from '../components/Phone.astro';
 import PriceCard from '../components/PriceCard.astro';
+import Related from '../components/Related.astro';
 import { cta, price, whatsapp } from '../site.js';
 import mapa from '../assets/app/mapa-ruta-de-cobro.png';
 import liquidacion from '../assets/app/liquidacion-del-dia.png';
@@ -25,10 +26,11 @@ const shots = [
 ];
 const faq = [
     { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio. Es un solo precio con todo incluido: cobradores, rutas, clientes y créditos sin límite.` },
-    { q: '¿Cómo empiezo?', a: 'Escríbenos por WhatsApp. Creamos tu negocio, te entregamos el usuario de administrador y desde ahí agregas a tus cobradores.' },
+    { q: '¿Cómo empiezo?', a: 'Escríbenos por WhatsApp. Creamos tu negocio, te entregamos el usuario de administrador y te ayudamos a instalar la app en los celulares.' },
     { q: '¿Qué pasa si el cobrador no tiene señal?', a: 'Sigue cobrando y prestando. Todo se guarda en el celular con la hora real y sube solo cuando vuelve la señal, sin contarse dos veces.' },
     { q: '¿Cómo se calculan las cuotas?', a: 'Monto más interés, dividido en cuotas iguales. Tú eliges los días que no se cobra y si se saltan los festivos de Colombia.' },
     { q: '¿Puedo tener varias rutas y cobradores?', a: 'Sí. Cada cobrador ve solo sus rutas y tú ves todo el negocio en el panel.' },
+    { q: '¿Funciona fuera de Colombia?', a: 'Hoy la app trabaja con pesos, festivos y celulares de Colombia. Si tu negocio está en otro país, escríbenos por WhatsApp, dinos cuál es y te contamos cómo va. La calculadora, la tarjeta y el recibo ya sirven con la moneda de 17 países.' },
     { q: '¿Funciona en iPhone, Android y computador?', a: 'Sí. El dueño suele usarlo en el computador y los cobradores en el celular.' },
 ];
 ---
@@ -89,10 +91,12 @@ const faq = [
     <section class="wrap py-14">
         <h2 class="h2">Un software para prestamistas, no una hoja de cálculo</h2>
         <div class="mt-5 grid gap-6 text-lg text-muted-foreground md:grid-cols-2">
-            <p>Si cobras a diario, semanal o quincenal, tu problema no es sumar. Es saber quién pagó hoy, cuánto hay en la calle y cuánto debe entregar cada cobrador. Mira cómo trabaja un <a href="/software-para-prestamistas/" class="font-semibold text-primary underline underline-offset-4">software para prestamistas</a> y en qué momento una <a href="/control-de-prestamos-en-excel/" class="font-semibold text-primary underline underline-offset-4">hoja de Excel se queda corta</a>.</p>
+            <p>Si tienes un <a href="/app-para-paga-diario/" class="font-semibold text-primary underline underline-offset-4">paga diario</a> o cobras semanal o quincenal, tu problema no es sumar. Es saber quién pagó hoy, cuánto hay en la calle y cuánto debe entregar cada cobrador. Mira cómo trabaja un <a href="/software-para-prestamistas/" class="font-semibold text-primary underline underline-offset-4">software para prestamistas</a> y en qué momento una <a href="/control-de-prestamos-en-excel/" class="font-semibold text-primary underline underline-offset-4">hoja de Excel se queda corta</a>.</p>
             <p>Para tu equipo es una <a href="/app-para-cobradores/" class="font-semibold text-primary underline underline-offset-4">app para cobradores</a> que muestra la ruta, cobra y manda el recibo. Y si solo necesitas sacar una cuenta ahora, usa la <a href="/calculadora-de-prestamos/" class="font-semibold text-primary underline underline-offset-4">calculadora de préstamos</a> gratis, sin registro.</p>
         </div>
     </section>
+
+    <Related ids={['tarjeta-de-cobro-diario', 'recibo-de-pago-de-prestamo', 'control-de-prestamos-en-excel']} title="Herramientas gratis para tu ruta" />
 
     <section class="wrap py-8">
         <div class="flex flex-wrap items-end justify-between gap-3"><h2 class="h2">Guías para tu negocio</h2><a href="/guias/" class="py-2 font-bold text-primary underline underline-offset-4">Ver todas las guías</a></div>

@@ -30,6 +30,10 @@ Con Docker se levanta junto con la API y la app desde [cobro-facil-docker](https
 
 Crea `src/content/guias/mi-guia.md` con los mismos campos de las otras (el build avisa si falta uno o si el título pasa de 65 caracteres). La página, la imagen para compartir, el sitemap, el menú del pie y los datos estructurados salen solos. Si después la cambias de fondo, agrega `updated: AAAA-MM-DD`.
 
+## Herramientas gratis
+
+La calculadora y la tarjeta comparten `src/components/LoanForm.astro` y `src/lib/loanForm.js`. Las monedas están en `src/lib/countries.js`. Una página con `data-print` solo imprime esa hoja. La plantilla de Excel sale de `scripts/plantilla-excel.py`.
+
 ## SEO
 
 - Una página por búsqueda. Antes de crear otra, revisa que no compita con una que ya existe.

@@ -1,0 +1,45 @@
+// Formulario de préstamo que comparten la calculadora y la tarjeta de cobro (components/LoanForm.astro).
+import { countries, digits, money } from './countries.js';
+import { dateKey, parseDate, schedule } from './loan.js';
+
+export const day = (key, style) => parseDate(key).toLocaleDateString('es-CO', style).replaceAll('.', '');
+
+/** Llama `render(plan)` con cada cambio válido. `plan.rows` son las cuotas y `plan.money` da formato en la moneda elegida. */
+export function bindLoanForm(form, render, maxCuotas = 400) {
+    const field = (name) => form.elements.namedItem(name);
+    const [pais, amount, rounding, holidays] = ['pais', 'monto', 'redondeo', 'festivos'].map(field);
+    const error = form.querySelector('[role=alert]');
+    if (!field('inicio').value) field('inicio').value = dateKey(new Date());
+
+    const setCountry = () => {
+        const country = countries[pais.value];
+        amount.value = country.amount.toLocaleString(country.locale);
+        rounding.replaceChildren(...country.rounding.map((r) => new Option(r === 1 ? 'Sin redondeo' : money(r, pais.value), r, false, r === country.round)));
+        form.querySelector('[data-holidays]').hidden = pais.value !== 'CO';
+    };
+    const update = () => {
+        const code = pais.value;
+        const { units } = countries[code];
+        const monto = digits(amount.value);
+        const tasa = Number(field('tasa').value.trim().replace(',', '.') || NaN);
+        const cuotas = Number(field('cuotas').value.trim());
+        const min = code === 'CO' ? 1000 : 1;
+        const [bad, message] = monto < min || monto > 1e10 ? ['monto', `Escribe un monto desde ${money(min * units, code)}.`]
+            : !(tasa >= 0 && tasa <= 1000) ? ['tasa', 'Escribe el interés en porcentaje, por ejemplo 10.']
+            : !(Number.isInteger(cuotas) && cuotas >= 1 && cuotas <= maxCuotas) ? ['cuotas', `Las cuotas van de 1 a ${maxCuotas}.`]
+            : !field('inicio').value ? ['inicio', 'Elige la fecha del préstamo.'] : ['', ''];
+        error.textContent = message;
+        for (const name of ['monto', 'tasa', 'cuotas', 'inicio']) field(name).setAttribute('aria-invalid', String(name === bad));
+        if (bad) return;
+        const plan = schedule({ monto: monto * units, tasa, cuotas, frecuencia: field('frecuencia').value, inicio: field('inicio').value, redondeo: Number(rounding.value), offDays: field('domingos').checked ? [0] : [], skipHolidays: code === 'CO' && holidays.checked });
+        // Con pocas cuotas y mucho redondeo las últimas pueden quedar en cero: esas no se muestran.
+        render({ ...plan, rows: plan.cuotas.filter((c) => c.valor > 0), pedidas: cuotas, code, money: (value) => money(value, code) });
+    };
+    amount.addEventListener('input', () => { const value = digits(amount.value); amount.value = value ? value.toLocaleString(countries[pais.value].locale) : ''; });
+    pais.addEventListener('change', setCountry);
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    if (pais.value !== 'CO') setCountry();
+    update();
+}

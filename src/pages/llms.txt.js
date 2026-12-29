@@ -17,7 +17,9 @@ Incluye: ${included.join('; ')}.
 ## Producto
 ${line('/precio/', 'Precio', `${price.plain} al mes, todo incluido.`)}
 ${paginas.map((p) => line(`/${p.id}/`, p.data.nav, p.data.summary)).join('\n')}
-${line('/calculadora-de-prestamos/', 'Calculadora de préstamos', 'Cuota, total y fechas de pago, sin domingos ni festivos.')}
+${line('/calculadora-de-prestamos/', 'Calculadora de préstamos', 'Cuota, total y fechas de pago, en la moneda de 17 países.')}
+${line('/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario', 'Tarjeta con cuotas y fechas para imprimir o guardar en PDF. Gratis.')}
+${line('/recibo-de-pago-de-prestamo/', 'Recibo de pago de préstamo', 'Formato gratis para WhatsApp o PDF.')}
 ${line('/preguntas-frecuentes/', 'Preguntas frecuentes', 'Precio, registro, cobro sin internet y datos.')}
 
 ## Guías

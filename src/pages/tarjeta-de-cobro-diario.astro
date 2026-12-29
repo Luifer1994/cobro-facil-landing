@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import LoanForm from '../components/LoanForm.astro';
+import Related from '../components/Related.astro';
+const trail = [['/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario']];
+const faq = [
+    { q: '¿Cómo descargo la tarjeta en PDF?', a: 'Toca "Imprimir o guardar en PDF" y elige "Guardar como PDF" en lugar de la impresora. En el celular también puedes compartir el archivo.' },
+    { q: '¿Puedo hacer una tarjeta en blanco?', a: 'Sí. Marca "Dejar en blanco para llenar a mano" y salen los cuadros numerados con espacio para el nombre, las fechas y los valores.' },
+    { q: '¿Sirve para préstamos semanales o mensuales?', a: 'Sí. Cambia la frecuencia y las fechas se acomodan solas. También puedes elegir la moneda de tu país.' },
+    { q: '¿Se guardan los datos de mi cliente?', a: 'No. La tarjeta se arma en tu navegador y no se envía a ningún lado.' },
+];
+const message = 'Hola, uso tarjetas de cobro y quiero pasarme a Cobro Fácil.';
+const app = { '@type': 'WebApplication', name: 'Generador de tarjetas de cobro diario', url: new URL('/tarjeta-de-cobro-diario/', Astro.site).href, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'COP' } };
+---
+<Base trail={trail} faq={faq} schema={[app]}>
+    <section class="wrap py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5 max-w-3xl">Tarjeta de cobro diario para imprimir</h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted-foreground">Llena los datos del préstamo y la tarjeta sale con cada cuota, su fecha y el espacio para marcar el pago. Gratis y sin registro.</p>
+        <div class="mt-9 grid items-start gap-4 lg:grid-cols-2">
+            <LoanForm id="tarjeta">
+                <label class="font-semibold">Tu negocio<input name="negocio" autocomplete="off" maxlength="40" placeholder="Créditos El Sol" class="field" /></label>
+                <label class="font-semibold">Cliente<input name="cliente" autocomplete="off" maxlength="40" placeholder="Nombre del cliente" class="field" /></label>
+                <label class="flex min-h-11 items-center gap-3 font-semibold sm:col-span-2"><input name="blanco" type="checkbox" class="size-5 accent-primary" />Dejar en blanco para llenar a mano</label>
+            </LoanForm>
+            <div>
+                <div data-print class="paper">
+                    <div class="flex items-start justify-between gap-4"><p data-out="negocio" class="font-display text-lg font-bold"></p><p class="whitespace-nowrap text-sm">Tarjeta de pago</p></div>
+                    <dl class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                        {[['cliente', 'Cliente'], ['inicio', 'Fecha'], ['monto', 'Préstamo'], ['total', 'Total a pagar'], ['cuota', 'Cuota'], ['fin', 'Termina']].map(([key, label]) => <div class="flex min-h-7 items-end gap-2 border-b border-[#999] pb-0.5"><dt class="text-[#555]">{label}</dt><dd data-out={key} class="ml-auto text-right font-bold tabular-nums"></dd></div>)}
+                    </dl>
+                    <ol data-out="cuadros" class="mt-4 grid grid-cols-4 gap-1.5 sm:grid-cols-5"></ol>
+                    <p class="mt-3 text-center text-xs text-[#555]">Hecha gratis en cobrofacil.co</p>
+                </div>
+                <button type="button" data-do-print class="btn btn-primary mt-4 w-full">Imprimir o guardar en PDF</button>
+            </div>
+        </div>
+    </section>
+    <div class="wrap max-w-3xl! py-8"><div class="prose">
+        <h2>Cómo usar la tarjeta</h2>
+        <ol>
+            <li><strong>Haz dos.</strong> Una se la queda el cliente y la otra va con el cobrador.</li>
+            <li><strong>Marca el cuadro en el momento.</strong> Con la firma o el sello de quien recibe, delante del cliente.</li>
+            <li><strong>Si abona menos,</strong> escribe el valor dentro del cuadro. No lo marques como pagado.</li>
+            <li><strong>Compara las dos</strong> cada semana. Una diferencia de ayer se aclara fácil; una de hace un mes, no.</li>
+        </ol>
+        <h2>Cuándo la tarjeta se queda corta</h2>
+        <p>Se moja, se pierde y no te dice cuánto falta por cobrar hoy en toda la ruta. Con varios clientes o con cobradores en la calle, conviene llevar <a href="/funciones/creditos-y-cuotas/">los créditos y las cuotas en la app</a>: el cliente recibe su recibo por WhatsApp y tú ves cada pago al instante.</p>
+        <p>Si trabajas con tarjetas y quieres probar otra forma, mira la <a href="/app-para-paga-diario/">app para paga diario</a>. ¿Solo necesitas un comprobante? Usa el <a href="/recibo-de-pago-de-prestamo/">recibo de pago de préstamo</a>.</p>
+    </div></div>
+    <Faq items={faq} title="Preguntas sobre la tarjeta" />
+    <Related ids={['recibo-de-pago-de-prestamo', 'calculadora-de-prestamos', 'control-de-prestamos-en-excel']} title="Más herramientas gratis" />
+    <CtaBand title="Cambia las tarjetas por una app" message={message} />
+</Base>
+<script>
+    import { bindLoanForm, day } from '../lib/loanForm.js';
+
+    function setup() {
+        const form = document.querySelector<HTMLFormElement>('#tarjeta');
+        if (!form || form.dataset.ready) return;
+        form.dataset.ready = 'true';
+        const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+        const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
+        const long: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
+        bindLoanForm(form, (plan: any) => {
+            const blank = (form.elements.namedItem('blanco') as HTMLInputElement).checked;
+            const { rows, money } = plan;
+            const values: Record<string, string> = { cliente: value('cliente'), inicio: day(plan.inicio, long), monto: money(plan.monto), total: money(plan.total), cuota: money(rows[0].valor), fin: day(rows.at(-1).fecha, long) };
+            for (const key of Object.keys(values)) out(key).textContent = blank ? '' : values[key];
+            out('negocio').textContent = value('negocio') || (blank ? '' : 'Tu negocio');
+            out('cuadros').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
+                const box = document.createElement('li');
+                box.className = 'flex h-16 flex-col justify-between rounded-md border border-[#999] p-1 text-[11px] leading-tight break-inside-avoid';
+                const top = document.createElement('span'); top.className = 'flex justify-between gap-1';
+                const n = document.createElement('b'); n.textContent = String(c.n);
+                const date = document.createElement('span'); date.textContent = blank ? '' : day(c.fecha, { day: 'numeric', month: 'short' });
+                const amount = document.createElement('span'); amount.className = 'text-right text-[#555] tabular-nums'; amount.textContent = blank ? '' : money(c.valor);
+                top.append(n, date); box.append(top, amount);
+                return box;
+            }));
+        }, 120);
+    }
+    document.addEventListener('astro:page-load', setup);
+</script>

@@ -18,7 +18,7 @@ export const price = { value: 80000, label: '$\u00a080.000', plain: '$ 80.000', 
 /** "$ 80.000" con espacio duro: el signo nunca queda solo al final de una línea. */
 export const keepMoney = (text) => String(text).replace(/\$ (?=\d)/g, '$\u00a0');
 
-export const cta = 'Solicitar acceso';
+export const cta = 'Escribir por WhatsApp';
 export const defaultDescription = `Presta, cobra y cuadra caja sin cuaderno. Rutas por cercanía, cobro sin internet, cobradores en vivo y liquidación diaria. Todo incluido por ${price.plain} al mes.`;
 
 export const nav = [

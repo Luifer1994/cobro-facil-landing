@@ -41,6 +41,7 @@ for (const [path, html] of pages) {
         if (!/^[/#]/.test(href)) continue;
         const [target, hash] = [href.split('#')[0] || path, href.split('#')[1]];
         if (target !== path) linked.add(target);
+        if (/\.xlsx$/.test(target) && existsSync(join(root, target))) continue;
         if (!pages.has(target)) fail(`enlace roto ${href}`);
         else if (hash && !pages.get(target).includes(`id="${hash}"`)) fail(`ancla que no existe ${href}`);
     }

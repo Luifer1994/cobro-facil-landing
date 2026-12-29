@@ -1,10 +1,11 @@
 ---
-title: Control de préstamos en Excel o en una app | Cobro Fácil
-description: ¿Llevas tus préstamos en Excel o en cuaderno? Compara qué funciona, en qué momento se queda corto y cómo pasar a una app sin perder el orden.
-h1: "Control de préstamos en Excel: hasta dónde llega y cuándo cambiar"
-nav: Excel o app
-lead: Una hoja de Excel sirve para empezar. El problema llega cuando hay más clientes, otra persona cobrando o pagos que nadie alcanza a pasar.
-summary: Qué resuelve una hoja de cálculo y cuándo se queda corta.
+title: "Control de préstamos en Excel: plantilla gratis"
+description: Descarga gratis una plantilla de Excel para préstamos diarios, semanales o mensuales. Calcula cuotas, saldos y atrasos, y te dice cuánto te deben.
+h1: "Control de préstamos en Excel: plantilla gratis para descargar"
+nav: Plantilla de Excel para préstamos
+download: { href: /plantillas/control-de-prestamos.xlsx, label: Descargar la plantilla }
+lead: Anota préstamos y pagos, y la hoja calcula cuotas, saldos y atrasos. Sirve en Excel y en Google Sheets, sin registro.
+summary: Una hoja gratis que calcula cuotas, saldos y atrasos.
 icon: icon-[solar--document-text-linear]
 order: 9
 image: ../../assets/app/liquidacion-del-dia.png
@@ -12,6 +13,10 @@ imageAlt: Liquidación diaria en Cobro Fácil, la alternativa a cuadrar préstam
 related: [guias/como-llevar-el-control-de-prestamos, calculadora-de-prestamos, software-para-prestamistas]
 whatsapp: Hola, llevo mis préstamos en Excel o cuaderno y quiero pasarme a Cobro Fácil.
 faq:
+  - q: ¿La plantilla de Excel es gratis?
+    a: Sí. La descargas sin registro y la puedes cambiar como quieras.
+  - q: ¿Sirve en el celular o en Google Sheets?
+    a: Sí. Súbela a Google Drive y ábrela con Google Sheets. En el celular es más cómodo consultar que escribir.
   - q: ¿Puedo llevar mis préstamos en Excel?
     a: Sí. Con pocos clientes y cobrando tú mismo funciona. Necesitas una hoja de clientes, una de créditos y una de pagos, y anotar cada pago el mismo día.
   - q: ¿Cuándo conviene pasar a una app?
@@ -19,6 +24,14 @@ faq:
   - q: ¿Cómo paso mi cartera a Cobro Fácil?
     a: Escríbenos por WhatsApp con cuántos clientes y créditos activos tienes, y te decimos cómo hacerlo paso a paso.
 ---
+## Qué trae la plantilla
+
+- **Préstamos.** Hasta 300 créditos con su total, cuota, saldo y estado: al día, atrasado o pagado.
+- **Pagos.** Una fila por pago. Con el número del préstamo, el saldo baja solo.
+- **Resumen.** Cuánto te deben, cuánto está atrasado y cuánto entró hoy y este mes.
+
+Escribe solo en las celdas amarillas. Funciona con cualquier moneda y con pagos diarios, semanales, quincenales o mensuales. El atraso cuenta días corridos, sin descontar domingos ni festivos.
+
 ## Lo que Excel hace bien
 
 Es conocido, se adapta a lo que quieras y no exige aprender algo nuevo. Si prestas a diez o quince personas y cobras tú, una hoja ordenada alcanza. En la [guía para llevar el control de préstamos](/guias/como-llevar-el-control-de-prestamos/) está cómo armarla.

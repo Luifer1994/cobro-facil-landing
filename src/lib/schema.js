@@ -1,6 +1,6 @@
 // Datos estructurados (schema.org). Un solo grafo por página, unido por @id. Nada de calificaciones ni reseñas
 // inventadas: Google las penaliza. Cuando haya reseñas reales se agregan en `software`.
-import { appUrl, defaultDescription, included, name, price, url, whatsapp } from '../site.js';
+import { defaultDescription, included, name, price, url, whatsapp } from '../site.js';
 
 const id = (hash) => `${url}/#${hash}`;
 const abs = (path) => new URL(path, url).href;
@@ -13,7 +13,7 @@ export const organization = {
 };
 export const website = { '@type': 'WebSite', '@id': id('sitio'), url: `${url}/`, name, inLanguage: 'es-CO', publisher: { '@id': id('organizacion') } };
 export const software = {
-    '@type': 'SoftwareApplication', '@id': id('app'), name, url: `${url}/`, installUrl: appUrl, description: defaultDescription,
+    '@type': 'SoftwareApplication', '@id': id('app'), name, url: `${url}/`, description: defaultDescription,
     applicationCategory: 'BusinessApplication', applicationSubCategory: 'Software para préstamos y cobro diario', operatingSystem: 'Android, iOS, Web',
     inLanguage: 'es-CO', featureList: included, image: abs('/og/inicio.png'), publisher: { '@id': id('organizacion') },
     offers: {
