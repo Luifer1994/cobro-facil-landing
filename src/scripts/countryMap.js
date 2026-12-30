@@ -1,4 +1,5 @@
 // Movimiento del mapa de países (components/CountryMap.astro). Solo se dibuja mientras vuela: quieto no gasta nada.
+import { onPage } from './dom.js';
 import { visitorCountry } from './where.js';
 
 const FULL = [-56, -52, 752, 890]; // el mapa (640 de ancho) con aire a los lados; igual en CountryMap.astro
@@ -13,10 +14,7 @@ const inside = ([x, y], width) => {
     return [clamp(x - width / 2, FULL[0], FULL[0] + FULL[2] - width), clamp(y - height / 2, FULL[1], FULL[1] + FULL[3] - height), width, height];
 };
 
-export function startCountryMap() {
-    const root = document.querySelector('[data-country-map]');
-    if (!root || root.dataset.ready) return;
-    root.dataset.ready = 'true';
+onPage('[data-country-map]', (root) => {
     const places = JSON.parse(root.dataset.places);
     const one = (selector) => root.querySelector(selector);
     const [svg, trail, pin, tag, reset, chips, stage] = ['[data-svg]', '[data-trail]', '[data-pin]', '[data-tag]', '[data-reset]', '[data-chips]', '[data-stage]'].map(one);
@@ -127,4 +125,4 @@ export function startCountryMap() {
     // Al llegar a la sección vuela una vez al país de quien visita. Después manda la persona.
     const seen = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) return; seen.disconnect(); if (!chosen) select(visitorCountry()); }, { threshold: 0.45 });
     seen.observe(stage);
-}
+});

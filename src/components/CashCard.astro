@@ -1,9 +1,9 @@
 ---
-// Tarjeta "Recaudado hoy" con cifras de ejemplo en la moneda de un país. `live`: el inicio la cambia a la del visitante.
-const { box, live = false } = Astro.props;
+// Tarjeta "Recaudado hoy" con cifras de ejemplo en la moneda de un país. `byCountry`: las cifras de todos, para pasarla a la de quien visita.
+const { box, byCountry } = Astro.props;
 const split = [['left', 'Por cobrar', box.left], ['lent', 'Prestado', box.lent], ['spent', 'Gastos', box.spent]];
 ---
-<div class="relative overflow-hidden rounded-[28px] bg-hero p-5 text-hero-foreground ring-1 ring-hero-line sm:p-6" data-cash={live ? '' : undefined}>
+<div class="relative overflow-hidden rounded-[28px] bg-hero p-5 text-hero-foreground ring-1 ring-hero-line sm:p-6" data-cash={byCountry && JSON.stringify(byCountry)}>
     <span class="pointer-events-none absolute -right-14 -top-14 size-48 rounded-full border-[24px] border-accent opacity-[.12]" aria-hidden="true"></span>
     <p class="relative flex items-center gap-2 text-sm text-hero-muted">Recaudado hoy <span class="rounded-full bg-hero-line px-2 py-0.5 text-xs text-hero-foreground">Ejemplo</span></p>
     <p data-cash-value="collected" class="relative mt-1.5 whitespace-nowrap font-display text-[clamp(28px,8vw,38px)] font-bold leading-none tracking-tight tabular-nums">{box.collected}</p>
@@ -11,3 +11,6 @@ const split = [['left', 'Por cobrar', box.left], ['lent', 'Prestado', box.lent],
     <div class="relative mt-4 h-2 overflow-hidden rounded-full bg-hero-line"><i class="cash-bar block h-full w-[73%] rounded-full bg-accent"></i></div>
     <dl class="mt-4 grid grid-cols-3 gap-3">{split.map(([key, label, value]) => <div><dt class="text-xs text-hero-muted">{label}</dt><dd data-cash-value={key} class="font-display text-[13px] font-bold tabular-nums whitespace-nowrap sm:text-sm">{value}</dd></div>)}</dl>
 </div>
+<script>
+    import '../scripts/liveCash.js';
+</script>

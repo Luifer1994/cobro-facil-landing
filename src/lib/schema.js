@@ -35,4 +35,10 @@ export const webPage = ({ path, title, description, image, type = 'WebPage', lan
     '@type': type, '@id': `${abs(path)}#pagina`, url: abs(path), name: title, description, inLanguage: lang, isPartOf: { '@id': id('sitio') },
     about: about ? [{ '@id': id('app') }, about] : { '@id': id('app') }, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
 });
+/** Herramienta gratis de la página. */
+export const webApp = ({ path, name, category = 'BusinessApplication' }) => ({
+    '@type': 'WebApplication', name, url: abs(path), applicationCategory: category, operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: price.currency },
+});
+/** `items`: [[nombre, ruta]…] */
+export const itemList = (name, items) => ({ '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map(([label, path], i) => ({ '@type': 'ListItem', position: i + 1, name: label, url: abs(path) })) });
 export const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes.flat().filter(Boolean) });

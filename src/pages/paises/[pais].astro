@@ -5,44 +5,24 @@ import CashCard from '../../components/CashCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
+import IconCard from '../../components/IconCard.astro';
+import Price from '../../components/Price.astro';
+import PriceCard from '../../components/PriceCard.astro';
 import Related from '../../components/Related.astro';
 import YearCalendar from '../../components/YearCalendar.astro';
-import { cta, price, whatsapp } from '../../site.js';
+import { cta, whatsapp } from '../../site.js';
 import { longDate } from '../../lib/calendar.js';
-import { factsOf } from '../../lib/placeFacts.js';
-import { neighbors, pageOf, places, upper } from '../../lib/places.js';
+import { placePage } from '../../lib/placePage.js';
+import { neighbors, placeCount, places, upper } from '../../lib/places.js';
 
 export function getStaticPaths() { return places.map((place) => ({ params: { pais: place.slug }, props: { place } })); }
 
 const { place } = Astro.props;
 const { place: name, code, shape, currency, holiday } = place;
-const facts = await factsOf(place);
+const { facts, page, trail, message, calculator, viewBox, features, faq, about } = await placePage(place);
 const { year, loan } = facts;
-const page = pageOf(place);
-const trail = [['/paises/', 'Países'], [place.path, name]];
-const message = code === 'CO' ? undefined : `Hola, tengo un negocio de préstamos en ${name} y quiero usar Cobro Fácil.`;
-const calculator = `/calculadora-de-prestamos/?pais=${code}`;
-const [x, y, w, h] = shape.box;
-const pad = Math.max(w, h) * 0.06;
-const several = place.currencies.length > 1;
-const data = [
-    ['icon-[solar--wallet-money-linear]', 'Tu moneda', several ? `${place.currencies.join(' o ')}. La eliges al crear el negocio y todo sale en ella.` : `${place.currencies[0]}. Cuotas, caja y recibos salen en ${currency}, con el redondeo que uses.`],
-    ['icon-[solar--user-id-linear]', `Clientes con ${place.document}`, `La app sabe cómo es: ${place.documentRule}. Si ya le prestaste a esa persona, te avisa.`],
-    ['icon-[solar--chat-round-dots-linear]', `WhatsApp con ${place.dial}`, 'Escribes el celular como siempre y el recibo sale con el prefijo correcto.'],
-    ['icon-[solar--card-transfer-linear]', `Efectivo y ${place.wallet}`, 'Creas los medios de pago que uses y la caja separa cuánto entró por cada uno.'],
-    ['icon-[solar--calendar-linear]', `${upper(holiday)} de ${name}`, `${facts.days.length} en ${year}. Si la cuota cae en uno, pasa al siguiente día de cobro.`],
-    ['icon-[solar--clock-circle-linear]', 'Tu hora local', place.zones.length > 1 ? `Eliges tu zona: ${place.zones.map((zone: { name: string }) => zone.name).join(', ')}.` : 'La caja abre y cierra con la hora local, aunque estés de viaje.'],
-];
-const faq = [
-    { q: `¿Cobro Fácil funciona en ${name}?`, a: `Sí. Al crear tu negocio se elige ${name} y la app trabaja con ${currency}, ${place.document}, celulares ${place.dial} y los ${holiday} del país.` },
-    { q: `¿Cuánto cuesta en ${name}?`, a: code === 'CO' ? `${price.label} al mes por negocio, con todo incluido y sin límite de cobradores.` : `${price.long} al mes por negocio, con todo incluido y sin límite de cobradores. Escríbenos por WhatsApp y te decimos cuánto es y cómo pagarlo desde ${name}.` },
-    { q: `¿Cuántos ${holiday} hay en ${name} en ${year}?`, a: `Son ${facts.days.length}. Sin domingos ni ${holiday} quedan ${facts.work} días de cobro en el año.` },
-    { q: '¿Sirve si el cobrador no tiene internet?', a: 'Sí. Cobra, presta y anota gastos sin señal. Todo queda en el celular con su hora y sube solo cuando vuelve la conexión.' },
-    { q: '¿Cobro Fácil presta dinero?', a: 'No. Es un software para negocios que prestan su propio dinero. No entrega créditos ni cobra deudas.' },
-];
-const country = { '@type': 'Country', name };
 ---
-<Base {...page} ogAlt={page.og} trail={trail} faq={faq} lang={place.lang} product about={country}>
+<Base {...page} ogAlt={page.og} trail={trail} faq={faq} lang={place.lang} product about={about}>
     <section class="wrap grid items-center gap-10 py-10 lg:grid-cols-[1.1fr_1fr] lg:py-16">
         <div>
             <Breadcrumbs trail={trail} />
@@ -52,18 +32,17 @@ const country = { '@type': 'Country', name };
                 <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn btn-primary">{cta}</a>
                 <a href={calculator} class="btn btn-soft">Calcular un préstamo</a>
             </div>
+            <p class="mt-5 text-muted-foreground"><b class="text-foreground"><Price code={code} approx /> al mes, todo incluido.</b> Sin límite de cobradores.</p>
         </div>
         <div class="relative grid min-h-[460px] place-items-end sm:min-h-[560px]">
-            <svg viewBox={`${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}`} class="absolute inset-x-0 top-0 h-[66%] w-full" role="img" aria-label={`Mapa de ${name}`}><path d={shape.d} class="fill-primary-soft stroke-primary/35" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>
+            <svg viewBox={viewBox} class="absolute inset-x-0 top-0 h-[66%] w-full" role="img" aria-label={`Mapa de ${name}`}><path d={shape.d} class="fill-primary-soft stroke-primary/35" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>
             <div class="relative w-full max-w-[400px] justify-self-center"><CashCard box={facts.box} /></div>
         </div>
     </section>
 
     <section class="wrap py-10">
         <h2 class="h2">Lista para trabajar en {name}</h2>
-        <ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.map(([icon, title, text]) => (
-            <li class="reveal flex flex-col gap-3 rounded-3xl bg-card p-6"><span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[icon, 'size-6']} /></span><h3 class="font-display text-lg font-bold">{title}</h3><p class="text-muted-foreground">{text}</p></li>
-        ))}</ul>
+        <ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(([icon, title, text]) => <IconCard icon={icon} title={title} text={text} />)}</ul>
     </section>
 
     <section class="wrap py-10">
@@ -91,11 +70,17 @@ const country = { '@type': 'Country', name };
         <FeatureGrid />
     </section>
 
+    <section class="wrap py-10" id="precio">
+        <h2 class="h2">Cuánto cuesta en {name}</h2>
+        <p class="mb-7 mt-3 max-w-2xl text-lg text-muted-foreground">Un solo precio, sin planes ni funciones bloqueadas. Pagas lo mismo aunque tu equipo crezca.</p>
+        <PriceCard code={code} message={message} />
+    </section>
+
     <Faq items={faq} title={`Preguntas desde ${name}`} />
     <Related ids={['calculadora-de-prestamos', 'tarjeta-de-cobro-diario', 'recibo-de-pago-de-prestamo']} title="Herramientas gratis" />
     <section class="wrap py-8">
         <h2 class="h2">También en</h2>
-        <ul class="mt-6 flex flex-wrap gap-2.5">{neighbors(place).map((other) => <li><a href={other.path} class="flex min-h-11 items-center gap-2 rounded-full bg-card px-4 font-semibold hover:bg-muted"><span aria-hidden="true">{other.flag}</span>{other.place}</a></li>)}<li><a href="/paises/" class="flex min-h-11 items-center px-3 font-bold text-primary underline underline-offset-4">Ver los 18 países</a></li></ul>
+        <ul class="mt-6 flex flex-wrap gap-2.5">{neighbors(place).map((other) => <li><a href={other.path} class="flex min-h-11 items-center gap-2 rounded-full bg-card px-4 font-semibold hover:bg-muted"><span aria-hidden="true">{other.flag}</span>{other.place}</a></li>)}<li><a href="/paises/" class="flex min-h-11 items-center px-3 font-bold text-primary underline underline-offset-4">Ver los {placeCount} países</a></li></ul>
     </section>
-    <CtaBand title={`Lleva tu cartera en ${name} al día`} message={message} />
+    <CtaBand title={`Lleva tu cartera en ${name} al día`} message={message} code={code} />
 </Base>

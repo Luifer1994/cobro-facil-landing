@@ -1,5 +1,6 @@
 // Resumen del sitio para buscadores con IA (ChatGPT, Perplexity, Gemini…).
 import { getCollection } from 'astro:content';
+import { priceIn } from '../lib/buildPrices.js';
 import { placeCount, places as placeList } from '../lib/countries.js';
 import { places } from '../lib/places.js';
 import { defaultDescription, included, price, url } from '../site.js';
@@ -26,7 +27,7 @@ ${line('/preguntas-frecuentes/', 'Preguntas frecuentes', 'Precio, registro, cobr
 
 ## Países
 ${line('/paises/', 'Todos los países', 'Moneda, documento, festivos y días de cobro, comparados.')}
-${places.map((p) => line(p.path, p.place, `${p.currencies.join(' o ')}, ${p.document}, ${p.dial}, ${p.wallet}. Festivos y días de cobro del año.`)).join('\n')}
+${places.map((p) => line(p.path, p.place, `${p.currencies.join(' o ')}, ${p.document}, ${p.dial}, ${p.wallet}. Cobro Fácil: ${priceIn(p.code)} al mes${p.code === 'CO' ? '' : ' aprox.'}`)).join('\n')}
 
 ## Guías
 ${guias.map((g) => line(`/guias/${g.id}/`, g.data.h1, g.data.summary)).join('\n')}

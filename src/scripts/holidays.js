@@ -1,8 +1,8 @@
 // Festivos de cada país, del mismo servidor que usa la app. Cada año se pide una sola vez por visita.
 // Colombia tiene además su cálculo propio (loan.js): sale completa desde el primer momento y aunque el servidor no responda.
-import { festivos } from './loan.js';
+import { fetchPublic } from '../lib/api.js';
+import { festivos } from '../lib/loan.js';
 
-const base = import.meta.env?.PUBLIC_API_URL || 'https://api.cobrofacil.co';
 const AHEAD = 3; // el servidor publica el año actual y los tres siguientes
 const RETRY = 30_000;
 const loaded = new Map();
@@ -13,9 +13,8 @@ const isPublished = (year) => { const now = new Date().getFullYear(); return yea
 
 async function request(code, year) {
     try {
-        const response = await fetch(`${base}/api/public/holidays/${code}/${year}`, { signal: AbortSignal.timeout(8000) });
-        const { data } = response.ok ? await response.json() : {};
-        return Array.isArray(data) && data.length ? new Map(data.map(({ date, name }) => [date, name])) : null;
+        const days = await fetchPublic(`holidays/${code}/${year}`);
+        return days?.length ? new Map(days.map(({ date, name }) => [date, name])) : null;
     } catch {
         return null;
     }

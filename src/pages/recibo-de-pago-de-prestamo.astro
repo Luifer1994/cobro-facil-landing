@@ -1,19 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CountrySelect from '../components/CountrySelect.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Related from '../components/Related.astro';
-import { countries } from '../lib/countries.js';
+import { receiptFaq as faq } from '../data/faqs.js';
+import { webApp } from '../lib/schema.js';
 const trail = [['/herramientas/', 'Herramientas'], ['/recibo-de-pago-de-prestamo/', 'Recibo de pago']];
-const faq = [
-    { q: '¿Qué debe llevar un recibo de pago de un préstamo?', a: 'El nombre de quien paga, el valor recibido, la fecha, a qué cuota corresponde, cuánto queda debiendo y el nombre de quien recibió la plata.' },
-    { q: '¿Cómo lo guardo en PDF?', a: 'Toca "Imprimir o guardar en PDF" y elige "Guardar como PDF" en lugar de la impresora.' },
-    { q: '¿Puedo mandarlo por WhatsApp?', a: 'Sí. El botón abre WhatsApp con el recibo escrito y tú eliges a quién enviarlo.' },
-    { q: '¿Se guardan los datos?', a: 'No. El recibo se arma en tu navegador y no se envía a ningún lado.' },
-];
 const message = 'Hola, quiero que mis clientes reciban su recibo por WhatsApp con Cobro Fácil.';
-const app = { '@type': 'WebApplication', name: 'Generador de recibos de pago de préstamo', url: new URL('/recibo-de-pago-de-prestamo/', Astro.site).href, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'COP' } };
+const [[, ], [path]] = trail;
+const app = webApp({ path, name: 'Generador de recibos de pago de préstamo' });
 const text = [['negocio', 'Tu negocio', 'Créditos El Sol'], ['cliente', 'Recibí de', 'Nombre del cliente']];
 ---
 <Base trail={trail} faq={faq} schema={[app]}>
@@ -24,7 +21,7 @@ const text = [['negocio', 'Tu negocio', 'Créditos El Sol'], ['cliente', 'Recib�
         <div class="mt-9 grid items-start gap-4 lg:grid-cols-2">
             <form id="recibo" class="grid content-start gap-5 rounded-[28px] bg-card p-6 sm:grid-cols-2 sm:p-8" novalidate>
                 {text.map(([name, label, placeholder]) => <label class="font-semibold">{label}<input name={name} autocomplete="off" maxlength="40" placeholder={placeholder} class="field" /></label>)}
-                <label class="font-semibold sm:col-span-2">País y moneda<select name="pais" autocomplete="off" class="field">{Object.entries(countries).map(([code, { name }]) => <option value={code}>{name}</option>)}</select></label>
+                <CountrySelect />
                 <label class="font-semibold">Valor recibido<input name="valor" inputmode="numeric" autocomplete="off" value="23.000" class="field" /></label>
                 <label class="font-semibold">Saldo que queda<input name="saldo" inputmode="numeric" autocomplete="off" value="389.000" class="field" /></label>
                 <label class="font-semibold">Cuota<input name="cuota" autocomplete="off" maxlength="20" value="7 de 24" class="field" /></label>
@@ -62,34 +59,5 @@ const text = [['negocio', 'Tu negocio', 'Créditos El Sol'], ['cliente', 'Recib�
     <CtaBand title="Deja que el recibo salga solo" message={message} />
 </Base>
 <script>
-    import { countries, digits, money } from '../lib/countries.js';
-    import { dateKey } from '../lib/loan.js';
-    import { day } from '../lib/loanForm.js';
-    import { visitorCountry } from '../lib/where.js';
-
-    function setup() {
-        const form = document.querySelector<HTMLFormElement>('#recibo');
-        if (!form || form.dataset.ready) return;
-        form.dataset.ready = 'true';
-        const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-        const share = document.querySelector<HTMLAnchorElement>('[data-share]')!;
-        if (!field('fecha').value) field('fecha').value = dateKey(new Date());
-        field('pais').value = visitorCountry();
-        const country = () => (countries as any)[field('pais').value];
-        const amount = (name: string) => (field(name).value ? money(digits(field(name).value) * country().units, field('pais').value) : '');
-        const group = (name: string) => { const input = field(name); input.value = input.value ? digits(input.value).toLocaleString(country().locale) : ''; };
-        const update = () => {
-            ['valor', 'saldo'].forEach(group);
-            const text = (name: string) => field(name).value.trim();
-            const values: Record<string, string> = { negocio: text('negocio') || 'Tu negocio', cliente: text('cliente'), cuota: text('cuota'), medio: text('medio'), recibio: text('recibio'), valor: amount('valor'), saldo: amount('saldo'), fecha: field('fecha').value ? day(field('fecha').value, { day: 'numeric', month: 'long', year: 'numeric' }) : '' };
-            for (const [key, value] of Object.entries(values)) document.querySelector(`[data-out="${key}"]`)!.textContent = value;
-            const lines = [['Recibí de', values.cliente], ['Valor', values.valor], ['Fecha', values.fecha], ['Cuota', values.cuota], ['Forma de pago', values.medio], ['Saldo', values.saldo], ['Recibió', values.recibio]].filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`);
-            share.href = `https://wa.me/?text=${encodeURIComponent([`*Recibo de pago*${text('negocio') ? `\n${text('negocio')}` : ''}`, ...lines].join('\n'))}`;
-        };
-        form.addEventListener('input', update);
-        form.addEventListener('change', update);
-        form.addEventListener('submit', (event) => event.preventDefault());
-        update();
-    }
-    document.addEventListener('astro:page-load', setup);
+    import '../scripts/receipt.js';
 </script>

@@ -1,11 +1,11 @@
 ---
-// Campos de un préstamo. El comportamiento está en lib/loanForm.js. El slot va arriba (nombre del negocio, cliente…).
-import { countries } from '../lib/countries.js';
+// Campos de un préstamo. El comportamiento está en scripts/loanForm.js. El slot va arriba (nombre del negocio, cliente…).
+import CountrySelect from './CountrySelect.astro';
 const { id } = Astro.props;
 ---
 <form id={id} class="grid content-start gap-5 rounded-[28px] bg-card p-6 sm:grid-cols-2 sm:p-8" novalidate>
     <slot />
-    <label class="font-semibold sm:col-span-2">País y moneda<select name="pais" autocomplete="off" class="field">{Object.entries(countries).map(([code, { name }]) => <option value={code}>{name}</option>)}</select></label>
+    <CountrySelect />
     <label class="font-semibold sm:col-span-2">Monto del préstamo<input name="monto" inputmode="numeric" autocomplete="off" value="500.000" class="field" aria-describedby={`${id}-error`} /></label>
     <label class="font-semibold">Interés total (%)<input name="tasa" inputmode="decimal" autocomplete="off" value="10" class="field" aria-describedby={`${id}-error`} /></label>
     <label class="font-semibold">Número de cuotas<input name="cuotas" inputmode="numeric" autocomplete="off" value="24" class="field" aria-describedby={`${id}-error`} /></label>

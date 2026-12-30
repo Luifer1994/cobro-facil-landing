@@ -1,12 +1,19 @@
 ---
+// Precio con todo lo que incluye. Con `code`, en la moneda de ese país; sin `code`, en la de quien visita.
+import Price from './Price.astro';
+import { HOME } from '../lib/prices.js';
 import { cta, included, price, whatsapp } from '../site.js';
+const { code, message } = Astro.props;
+// Con país fijo se pinta un solo texto; si no, los dos y el navegador deja el que toca.
+const [showHome, showAbroad] = code ? [code === HOME, code !== HOME] : [true, true];
+const [home, abroad] = code ? [undefined, undefined] : ['at-home', 'if-abroad'];
 ---
 <div class="grid overflow-hidden rounded-[28px] bg-card md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
     <div class="flex flex-col items-start gap-4 bg-hero p-7 text-hero-foreground sm:p-9">
         <p class="font-bold text-accent">Todo incluido</p>
-        <p><span class="font-display text-[clamp(44px,7vw,60px)] font-bold leading-none tracking-tight tabular-nums whitespace-nowrap">{price.label}</span><span class="mt-2 block text-hero-muted">pesos al mes por negocio</span></p>
-        <p class="text-hero-muted">El mismo precio con uno o con veinte cobradores.</p>
-        <a href={whatsapp.link()} target="_blank" rel="noopener" class="btn mt-auto w-full bg-accent text-accent-foreground">{cta}</a>
+        <p><span class="font-display text-[clamp(38px,6vw,56px)] font-bold leading-none tracking-tight tabular-nums whitespace-nowrap"><Price code={code} /></span><span class="mt-2 block text-hero-muted">{showHome && <span class={home}>pesos </span>}al mes por negocio{showAbroad && <span class={abroad}>, aproximado</span>}</span></p>
+        <p class="text-hero-muted">El mismo precio con uno o con veinte cobradores.{showAbroad && <span class={abroad}> Son {price.long} al cambio del día.</span>}</p>
+        <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn mt-auto w-full bg-accent text-accent-foreground">{cta}</a>
     </div>
     <ul class="grid content-center gap-x-6 gap-y-3.5 p-7 sm:grid-cols-2 sm:p-9">{included.map((item) => <li class="flex gap-2.5"><span class="icon-[solar--check-circle-linear] mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
 </div>

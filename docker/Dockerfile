@@ -9,7 +9,9 @@ ENV PUBLIC_APP_URL=$PUBLIC_APP_URL PUBLIC_WHATSAPP=$PUBLIC_WHATSAPP
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# Cambia en cada publicación: sin esto Docker reutiliza el build anterior y no entran los festivos ni los precios nuevos.
+ARG BUILD_ID=local
+RUN echo "build $BUILD_ID" && npm run build
 
 FROM nginx:1.27-alpine AS production
 COPY --from=build /site/dist /usr/share/nginx/html

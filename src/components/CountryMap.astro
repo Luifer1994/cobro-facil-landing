@@ -1,6 +1,7 @@
 ---
 // Mapa interactivo de los países: al tocar uno, la cámara vuela hasta allá siguiendo una ruta, como en la app.
 // Sin librerías: las formas están en lib/map.json (Natural Earth, dominio público) y el movimiento es de este archivo.
+import Price from './Price.astro';
 import { map, placeCount, places, upper } from '../lib/places.js';
 import { factsOf } from '../lib/placeFacts.js';
 const { level: Heading = 'h2', title = `Un mapa, ${placeCount} países y cada negocio en su moneda` } = Astro.props;
@@ -40,7 +41,8 @@ const data = Object.fromEntries(places.map(({ code, place, shape }) => [code, { 
                         {[['Moneda', place.currencies.join(' o ')], ['Documento', upper(place.document)], ['WhatsApp', place.dial], ['Pagos', `Efectivo, ${place.wallet}`], [`Festivos ${facts.year}`, facts.days.length], ['Días de cobro', facts.work]].map(([label, value]) => <div><dt class="text-xs text-muted-foreground">{label}</dt><dd class="mt-0.5 font-bold leading-snug">{value}</dd></div>)}
                     </dl>
                     <p class="mt-5 rounded-2xl bg-primary-soft px-4 py-3 text-primary-soft-foreground">Prestas <b class="whitespace-nowrap">{facts.loan.amount}</b> y cobras <b class="whitespace-nowrap">24 cuotas de {facts.loan.plans[0].valor}</b>.</p>
-                    <a href={place.path} class="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-5 font-bold text-primary underline-offset-4 hover:underline">Cobro Fácil en {place.place}<span class="icon-[solar--arrow-right-linear] size-5" aria-hidden="true"></span></a>
+                    <p class="mt-auto pt-5">Cobro Fácil: <b class="whitespace-nowrap"><Price code={place.code} /></b> al mes, todo incluido.</p>
+                    <a href={place.path} class="inline-flex min-h-11 items-center gap-2 self-start pt-1 font-bold text-primary underline-offset-4 hover:underline">Cobro Fácil en {place.place}<span class="icon-[solar--arrow-right-linear] size-5" aria-hidden="true"></span></a>
                 </article>
             ))}
         </div>
@@ -62,6 +64,5 @@ const data = Object.fromEntries(places.map(({ code, place, shape }) => [code, { 
     }
 </style>
 <script>
-    import { startCountryMap } from '../lib/countryMap.js';
-    document.addEventListener('astro:page-load', startCountryMap);
+    import '../scripts/countryMap.js';
 </script>

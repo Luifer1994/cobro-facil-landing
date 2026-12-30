@@ -5,8 +5,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Phone from '../components/Phone.astro';
+import Price from '../components/Price.astro';
 import Related from '../components/Related.astro';
-import { cta, price, whatsapp } from '../site.js';
+import { cta, whatsapp } from '../site.js';
 
 // Páginas de funciones y soluciones: src/content/paginas/**.md. La ruta del archivo es la URL.
 export async function getStaticPaths() {
@@ -26,7 +27,7 @@ const message = data.whatsapp ?? 'Hola, quiero registrar mi negocio en Cobro Fá
             <p class="mt-5 max-w-2xl text-lg text-muted-foreground">{data.lead}</p>
             <div class="mt-7 flex flex-wrap gap-3">
                 <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn btn-primary">{cta}</a>
-                <a href="/precio/" class="btn btn-soft">{price.label} al mes</a>
+                <a href="/precio/" class="btn btn-soft"><Price /> al mes</a>
             </div>
         </div>
         <Phone src={data.image} alt={data.imageAlt} eager />

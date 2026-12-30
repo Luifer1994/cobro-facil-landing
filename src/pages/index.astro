@@ -6,58 +6,38 @@ import CountryMap from '../components/CountryMap.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
+import IconCard from '../components/IconCard.astro';
 import Phone from '../components/Phone.astro';
+import Price from '../components/Price.astro';
 import PriceCard from '../components/PriceCard.astro';
 import Related from '../components/Related.astro';
-import { placeCount, places as placeList } from '../lib/countries.js';
-import { places } from '../lib/places.js';
+import { homeFaq as faq } from '../data/faqs.js';
+import { hero, shots, steps } from '../data/home.js';
+import { placeCount, places } from '../lib/places.js';
 import { factsOf } from '../lib/placeFacts.js';
-import { cta, price, whatsapp } from '../site.js';
-import mapa from '../assets/app/mapa-ruta-de-cobro.png';
-import liquidacion from '../assets/app/liquidacion-del-dia.png';
-import panel from '../assets/app/panel-del-negocio.png';
-import cobrar from '../assets/app/cobrar-hoy.png';
+import { cta, whatsapp } from '../site.js';
 
 const guias = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 // La tarjeta del inicio sale en la moneda de quien visita: aquí van las cifras de ejemplo de cada país.
 const cash = Object.fromEntries(await Promise.all(places.map(async (place) => [place.code, (await factsOf(place)).box])));
 const audiences = (await getCollection('paginas')).filter(({ id }) => !id.startsWith('funciones/')).sort((a, b) => a.data.order - b.data.order);
-const steps = [
-    ['icon-[solar--hand-money-linear]', 'Presta', 'Documento, nombre, WhatsApp y la ubicación de la casa. Las cuotas se calculan solas, sin domingos ni festivos.'],
-    ['icon-[solar--wallet-money-linear]', 'Cobra', 'El cobrador ve en el mapa a quién visitar primero. Lo atrasado se suma solo a la cuota de hoy.'],
-    ['icon-[solar--calculator-linear]', 'Liquida', 'Base + cobrado − préstamos − gastos. Cuentas los billetes y la app te dice si cuadra.'],
-];
-const shots = [
-    [cobrar, 'Pantalla para cobrar de Cobro Fácil, con el total del día y la lista de clientes', 'La lista de hoy', 'A quién cobrarle, cuánto debe y cómo va cada cliente.', '/app-para-cobradores/'],
-    [liquidacion, 'Liquidación diaria de cobradores en Cobro Fácil con base, cobrado, prestado y gastos', 'La caja, cuadrada', 'Cuánto debe entregar cada cobrador, sin sacar cuentas.', '/funciones/liquidacion-de-caja/'],
-    [panel, 'Panel del negocio en Cobro Fácil con recaudo, préstamos, gastos y utilidad', 'El negocio, en una pantalla', 'Lo recaudado, lo prestado y la utilidad por fecha o por ruta.', '/funciones/clientes-y-cartera/'],
-];
-const faq = [
-    { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio. Es un solo precio con todo incluido: cobradores, rutas, clientes y créditos sin límite.` },
-    { q: '¿Cómo empiezo?', a: 'Escríbenos por WhatsApp. Creamos tu negocio, te entregamos el usuario de administrador y te ayudamos a instalar la app en los celulares.' },
-    { q: '¿Qué pasa si el cobrador no tiene señal?', a: 'Sigue cobrando y prestando. Todo se guarda en el celular con la hora real y sube solo cuando vuelve la señal, sin contarse dos veces.' },
-    { q: '¿Cómo se calculan las cuotas?', a: 'Monto más interés, dividido en cuotas iguales. Tú eliges los días que no se cobra y si se saltan los festivos de tu país.' },
-    { q: '¿Puedo tener varias rutas y cobradores?', a: 'Sí. Cada cobrador ve solo sus rutas y tú ves todo el negocio en el panel.' },
-    { q: '¿Funciona fuera de Colombia?', a: `Sí. Funciona en ${placeCount} países: ${placeList}. Cada negocio trabaja con la moneda, los celulares, los documentos y los festivos del suyo.` },
-    { q: '¿Funciona en iPhone, Android y computador?', a: 'Sí. El dueño suele usarlo en el computador y los cobradores en el celular.' },
-];
 ---
 <Base product faq={faq}>
     <section class="hero-glow -mt-18 overflow-hidden pt-18">
         <div class="wrap grid items-center gap-12 pb-14 pt-8 lg:grid-cols-[1.08fr_1fr] lg:pb-20 lg:pt-14">
             <div class="flex flex-col items-start gap-6">
-                <a href="/paises/" class="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-card py-1.5 pl-2 pr-4 text-sm font-semibold ring-1 ring-border hover:ring-primary"><span class="flex text-lg leading-none" aria-hidden="true">{['MX', 'CO', 'PE'].map((code) => <span class="w-6 text-center">{places.find((place) => place.code === code)!.flag}</span>)}</span>En {placeCount} países de Latinoamérica<span class="icon-[solar--arrow-right-linear] size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></a>
+                <a href="/paises/" class="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-card py-1.5 pl-2 pr-4 text-sm font-semibold ring-1 ring-border hover:ring-primary"><span class="flex text-lg leading-none" aria-hidden="true">{hero.flags.map((code) => <span class="w-6 text-center">{places.find((place) => place.code === code)!.flag}</span>)}</span>En {placeCount} países de Latinoamérica<span class="icon-[solar--arrow-right-linear] size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></a>
                 <h1 class="h1 xl:text-[64px]!">App de cobro diario <span class="text-primary">para prestamistas</span></h1>
                 <p class="max-w-xl text-lg text-muted-foreground">Presta en la calle, ordena la ruta por cercanía, cobra aunque no haya señal y liquida a tus cobradores en minutos. Tu cartera al día, cobro por cobro.</p>
                 <div class="flex flex-wrap items-center gap-3">
                     <a href={whatsapp.link()} target="_blank" rel="noopener" class="btn btn-primary">{cta}<span class="icon-[solar--arrow-right-linear] size-5" aria-hidden="true" /></a>
                     <a href="/funciones/" class="btn btn-soft">Ver funciones</a>
                 </div>
-                <p class="text-muted-foreground"><b class="text-foreground">{price.long} al mes, todo incluido.</b> Sin límite de cobradores.</p>
+                <p class="text-muted-foreground"><b class="text-foreground"><Price long approx /> al mes, todo incluido.</b> Sin límite de cobradores.</p>
             </div>
             <div class="relative mx-auto h-[500px] w-full max-w-[480px] sm:h-[560px]">
-                <div class="absolute right-0 top-0 w-[250px] sm:w-[290px]"><Phone src={mapa} alt="Ruta de cobro en el mapa de Cobro Fácil con las paradas en orden y el recorrido por las calles" eager /></div>
-                <div class="float absolute bottom-0 left-0 w-[min(92%,350px)] sm:bottom-6"><CashCard box={cash.CO} live /></div>
+                <div class="absolute right-0 top-0 w-[250px] sm:w-[290px]"><Phone src={hero.image} alt={hero.alt} eager /></div>
+                <div class="float absolute bottom-0 left-0 w-[min(92%,350px)] sm:bottom-6"><CashCard box={cash.CO} byCountry={cash} /></div>
                 <p class="float float-late absolute left-0 top-12 flex items-center gap-2.5 rounded-2xl bg-card py-2.5 pl-2.5 pr-4 text-sm font-semibold shadow-pop sm:top-20"><span class="grid size-9 place-items-center rounded-xl bg-success-soft text-success" aria-hidden="true"><span class="icon-[solar--check-circle-linear] size-5" /></span>Recibo enviado</p>
             </div>
         </div>
@@ -65,9 +45,7 @@ const faq = [
 
     <section class="wrap py-12">
         <h2 class="h2">Presta, cobra y liquida en la misma app</h2>
-        <ol class="mt-8 grid gap-4 md:grid-cols-3">{steps.map(([icon, title, text], i) => (
-            <li class="reveal flex flex-col gap-3 rounded-3xl bg-card p-6"><span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[icon, 'size-6']} /></span><h3 class="font-display text-lg font-bold">{i + 1}. {title}</h3><p class="text-muted-foreground">{text}</p></li>
-        ))}</ol>
+        <ol class="mt-8 grid gap-4 md:grid-cols-3">{steps.map(([icon, title, text], i) => <IconCard icon={icon} title={`${i + 1}. ${title}`} text={text} />)}</ol>
     </section>
 
     <section class="bg-card py-16">
@@ -96,9 +74,7 @@ const faq = [
     <section class="wrap py-14">
         <h2 class="h2">¿Cómo trabajas tú?</h2>
         <p class="mt-3 max-w-2xl text-lg text-muted-foreground">Es la misma app. Cambia lo que más te va a servir.</p>
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{audiences.map(({ id, data }) => (
-            <li class="reveal relative flex items-start gap-4 rounded-3xl bg-card p-6 ring-1 ring-transparent transition-shadow hover:ring-primary"><span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[data.icon, 'size-6']} /></span><div><h3 class="font-display text-lg font-bold"><a href={`/${id}/`} class="after:absolute after:inset-0 after:rounded-3xl">{data.nav}</a></h3><p class="mt-1 text-muted-foreground">{data.summary}</p></div></li>
-        ))}</ul>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{audiences.map(({ id, data }) => <IconCard row icon={data.icon} title={data.nav} text={data.summary} href={`/${id}/`} />)}</ul>
     </section>
 
     <Related ids={['calculadora-de-prestamos', 'tarjeta-de-cobro-diario', 'recibo-de-pago-de-prestamo']} title="Herramientas gratis para tu ruta" more={['/herramientas/', 'Ver todas']} />
@@ -111,15 +87,3 @@ const faq = [
     <Faq items={faq} />
     <CtaBand />
 </Base>
-<script type="application/json" id="cash-data" set:html={JSON.stringify(cash)} />
-<script>
-    import { visitorCountry } from '../lib/where.js';
-    document.addEventListener('astro:page-load', () => {
-        const card = document.querySelector('[data-cash]');
-        const data = document.querySelector('#cash-data')?.textContent;
-        const code = visitorCountry();
-        if (!card || !data || code === 'CO') return;
-        const box = JSON.parse(data)[code];
-        for (const item of card.querySelectorAll<HTMLElement>('[data-cash-value]')) item.textContent = box[item.dataset.cashValue!];
-    });
-</script>

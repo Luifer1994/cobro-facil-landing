@@ -1,0 +1,5 @@
+---
+// País y moneda de las herramientas. En el navegador queda elegido el de quien visita.
+import { countries } from '../lib/countries.js';
+---
+<label class="font-semibold sm:col-span-2">País y moneda<select name="pais" autocomplete="off" class="field">{Object.entries(countries).map(([code, { name }]) => <option value={code}>{name}</option>)}</select></label>

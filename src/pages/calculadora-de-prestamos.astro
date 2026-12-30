@@ -5,16 +5,11 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import LoanForm from '../components/LoanForm.astro';
 import Related from '../components/Related.astro';
-import { placeCount, places } from '../lib/countries.js';
+import { calculatorFaq as faq } from '../data/faqs.js';
+import { webApp } from '../lib/schema.js';
 const trail = [['/herramientas/', 'Herramientas'], ['/calculadora-de-prestamos/', 'Calculadora de préstamos']];
-const faq = [
-    { q: '¿Cómo calcula la cuota?', a: 'Suma el interés al monto, divide el total entre el número de cuotas y redondea hacia arriba. La última cuota corrige la diferencia para que el total sea exacto.' },
-    { q: '¿El interés es mensual?', a: 'No. Es el porcentaje total que se suma al monto una sola vez, sin importar cuánto dure el préstamo.' },
-    { q: '¿Tiene en cuenta los festivos?', a: 'Sí, los del país que elijas. Si dejas marcada la opción, las cuotas que caen en festivo pasan al siguiente día de cobro. Lo mismo con los domingos.' },
-    { q: '¿En qué países sirve?', a: `En ${placeCount}: ${places}. Elige el tuyo y la cuenta sale con su moneda y sus festivos.` },
-    { q: '¿Guarda mis datos?', a: 'No. La cuenta se hace en tu navegador y lo que escribes no se envía a ningún lado.' },
-];
-const app = { '@type': 'WebApplication', name: 'Calculadora de préstamos', url: new URL('/calculadora-de-prestamos/', Astro.site).href, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'es-CO', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'COP' } };
+const [[, ], [path]] = trail;
+const app = webApp({ path, name: 'Calculadora de préstamos', category: 'FinanceApplication' });
 ---
 <Base trail={trail} faq={faq} schema={[app]}>
     <section class="wrap py-10">
@@ -51,34 +46,5 @@ const app = { '@type': 'WebApplication', name: 'Calculadora de préstamos', url:
     <CtaBand title="Deja de sacar cuentas a mano" />
 </Base>
 <script>
-    import { bindLoanForm, day } from '../lib/loanForm.js';
-
-    function setup() {
-        const form = document.querySelector<HTMLFormElement>('#calc');
-        if (!form || form.dataset.ready) return;
-        form.dataset.ready = 'true';
-        const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
-        const share = document.querySelector<HTMLAnchorElement>('[data-share]')!;
-        bindLoanForm(form, (plan: any) => {
-            const { rows, money } = plan;
-            const last = rows.at(-1);
-            const values: Record<string, string> = {
-                cuota: money(rows[0].valor), total: money(plan.total), interes: money(plan.interes), ultima: money(last.valor),
-                fin: plan.buscando ? '…' : day(last.fecha, { day: 'numeric', month: 'short', year: 'numeric' }),
-                saltos: rows.length < plan.pedidas ? `Con ese redondeo el préstamo se paga en ${rows.length} cuotas.` : plan.saltos.length && !plan.buscando ? `Se saltan ${plan.saltos.length} ${plan.saltos.length === 1 ? 'día' : 'días'} ${plan.motivo}.` : '',
-            };
-            for (const [key, value] of Object.entries(values)) out(key).textContent = value;
-            out('plan').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
-                const item = document.createElement('li');
-                item.className = 'flex justify-between gap-3 rounded-2xl bg-muted px-4 py-3 text-sm';
-                const date = document.createElement('span'); date.textContent = `${c.n}. ${plan.buscando ? '…' : day(c.fecha, { weekday: 'short', day: 'numeric', month: 'short' })}`;
-                const value = document.createElement('b'); value.className = 'tabular-nums'; value.textContent = money(c.valor);
-                item.append(date, value);
-                return item;
-            }));
-            const text = `Préstamo de ${money(plan.monto)}\nTotal: ${values.total}\n${rows.length} cuotas de ${values.cuota}${last.valor !== rows[0].valor ? ` (la última de ${values.ultima})` : ''}${plan.buscando ? '' : `\nTermina el ${values.fin}`}\n\nCalculado en cobrofacil.co/calculadora-de-prestamos/`;
-            share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
-        });
-    }
-    document.addEventListener('astro:page-load', setup);
+    import '../scripts/calculator.js';
 </script>

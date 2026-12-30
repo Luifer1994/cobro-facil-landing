@@ -61,20 +61,5 @@ const inside = ({ href, base, links = [], all }) => (href ? path.startsWith(href
     @keyframes menu { from { opacity: 0; transform: translateY(-6px); } }
 </style>
 <script>
-    // Los menús se cierran con Escape o al tocar afuera. En computador también abren al pasar el mouse. Al cambiar de página llegan cerrados.
-    const close = (focus = false, except?: Element | null) => document.querySelectorAll<HTMLDetailsElement>('[data-menu][open]').forEach((menu) => { if (menu === except) return; menu.open = false; if (focus) menu.querySelector('summary')?.focus(); });
-    document.addEventListener('keydown', (event) => event.key === 'Escape' && close(true));
-    document.addEventListener('click', (event) => close(false, (event.target as Element).closest('[data-menu]')));
-    const setup = () => {
-        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        document.querySelectorAll<HTMLDetailsElement>('[data-hover]').forEach((menu) => {
-            let timer = 0;
-            let opened = 0;
-            menu.addEventListener('pointerenter', () => { clearTimeout(timer); if (!menu.open) { timer = window.setTimeout(() => { menu.open = true; opened = performance.now(); }, 70); } });
-            menu.addEventListener('pointerleave', () => { clearTimeout(timer); timer = window.setTimeout(() => { menu.open = false; }, 180); });
-            // El clic que llega justo después de abrir con el mouse no lo cierra.
-            menu.querySelector('summary')!.addEventListener('click', (event) => { clearTimeout(timer); if (menu.open && performance.now() - opened < 500) event.preventDefault(); });
-        });
-    };
-    document.addEventListener('astro:page-load', setup);
+    import '../scripts/headerMenu.js';
 </script>

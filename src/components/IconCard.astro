@@ -1,0 +1,11 @@
+---
+// Tarjeta con ícono, título y texto. Con `href` toda la tarjeta es el enlace. `row`: el ícono va al lado.
+const { icon, title, text, href, row = false, level: Heading = 'h3' } = Astro.props;
+---
+<li class:list={['reveal flex gap-3 rounded-3xl bg-card p-6', row ? 'items-start gap-4' : 'flex-col', href && 'relative ring-1 ring-transparent transition-shadow hover:ring-primary']}>
+    <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[icon, 'size-6']} /></span>
+    <div class:list={!row && 'contents'}>
+        <Heading class="font-display text-lg font-bold">{href ? <a href={href} class="after:absolute after:inset-0 after:rounded-3xl hover:underline">{title}</a> : title}</Heading>
+        <p class:list={['text-muted-foreground', row && 'mt-1']}>{text}</p>
+    </div>
+</li>

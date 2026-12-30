@@ -295,6 +295,9 @@
   @keyframes grow { from { transform: scaleX(0); } }
   @keyframes reveal { from { opacity: .25; transform: translateY(28px) scale(.98); } }
 
+  /* Textos que cambian si quien visita no está en Colombia (scripts/updatePrices.js). */
+  html:not([data-abroad]) .if-abroad, html[data-abroad] .at-home { display: none; }
+
   /* Texto largo (guías, funciones y documentos legales) */
   .prose { display: flow-root; font-size: 17px; line-height: 1.7; color: var(--foreground); overflow-wrap: break-word; }
   .prose > * + * { margin-top: 1.1em; }

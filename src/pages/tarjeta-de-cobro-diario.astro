@@ -5,15 +5,12 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import LoanForm from '../components/LoanForm.astro';
 import Related from '../components/Related.astro';
+import { cardFaq as faq } from '../data/faqs.js';
+import { webApp } from '../lib/schema.js';
 const trail = [['/herramientas/', 'Herramientas'], ['/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario']];
-const faq = [
-    { q: '¿Cómo descargo la tarjeta en PDF?', a: 'Toca "Imprimir o guardar en PDF" y elige "Guardar como PDF" en lugar de la impresora. En el celular también puedes compartir el archivo.' },
-    { q: '¿Puedo hacer una tarjeta en blanco?', a: 'Sí. Marca "Dejar en blanco para llenar a mano" y salen los cuadros numerados con espacio para el nombre, las fechas y los valores.' },
-    { q: '¿Sirve para préstamos semanales o mensuales?', a: 'Sí. Cambia la frecuencia y las fechas se acomodan solas. También puedes elegir tu país, con su moneda y sus festivos.' },
-    { q: '¿Se guardan los datos de mi cliente?', a: 'No. La tarjeta se arma en tu navegador y no se envía a ningún lado.' },
-];
 const message = 'Hola, uso tarjetas de cobro y quiero pasarme a Cobro Fácil.';
-const app = { '@type': 'WebApplication', name: 'Generador de tarjetas de cobro diario', url: new URL('/tarjeta-de-cobro-diario/', Astro.site).href, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'COP' } };
+const [[, ], [path]] = trail;
+const app = webApp({ path, name: 'Generador de tarjetas de cobro diario' });
 ---
 <Base trail={trail} faq={faq} schema={[app]}>
     <section class="wrap py-10">
@@ -56,32 +53,5 @@ const app = { '@type': 'WebApplication', name: 'Generador de tarjetas de cobro d
     <CtaBand title="Cambia las tarjetas por una app" message={message} />
 </Base>
 <script>
-    import { bindLoanForm, day } from '../lib/loanForm.js';
-
-    function setup() {
-        const form = document.querySelector<HTMLFormElement>('#tarjeta');
-        if (!form || form.dataset.ready) return;
-        form.dataset.ready = 'true';
-        const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
-        const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
-        const long: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
-        bindLoanForm(form, (plan: any) => {
-            const blank = (form.elements.namedItem('blanco') as HTMLInputElement).checked;
-            const { rows, money } = plan;
-            const values: Record<string, string> = { cliente: value('cliente'), inicio: day(plan.inicio, long), monto: money(plan.monto), total: money(plan.total), cuota: money(rows[0].valor), fin: plan.buscando ? '…' : day(rows.at(-1).fecha, long) };
-            for (const key of Object.keys(values)) out(key).textContent = blank ? '' : values[key];
-            out('negocio').textContent = value('negocio') || (blank ? '' : 'Tu negocio');
-            out('cuadros').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
-                const box = document.createElement('li');
-                box.className = 'flex h-16 flex-col justify-between rounded-md border border-[#999] p-1 text-[11px] leading-tight break-inside-avoid';
-                const top = document.createElement('span'); top.className = 'flex justify-between gap-1';
-                const n = document.createElement('b'); n.textContent = String(c.n);
-                const date = document.createElement('span'); date.textContent = blank || plan.buscando ? '' : day(c.fecha, { day: 'numeric', month: 'short' });
-                const amount = document.createElement('span'); amount.className = 'text-right text-[#555] tabular-nums'; amount.textContent = blank ? '' : money(c.valor);
-                top.append(n, date); box.append(top, amount);
-                return box;
-            }));
-        }, 120);
-    }
-    document.addEventListener('astro:page-load', setup);
+    import '../scripts/paymentCard.js';
 </script>

@@ -1,6 +1,6 @@
 // País de quien visita la página, para empezar en su moneda: el del enlace (?pais=PE) o el de la hora de su celular.
 // Se decide en el navegador y no se envía a ningún lado. Si no se sabe, Colombia.
-import { countries } from './countries.js';
+import { countries } from '../lib/countries.js';
 
 const canonical = (zone) => { try { return new Intl.DateTimeFormat('en', { timeZone: zone }).resolvedOptions().timeZone; } catch { return zone; } };
 

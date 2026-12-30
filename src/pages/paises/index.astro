@@ -4,19 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CountryMap from '../../components/CountryMap.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
+import Price from '../../components/Price.astro';
 import Related from '../../components/Related.astro';
+import { countriesFaq as faq } from '../../data/faqs.js';
 import { year } from '../../lib/calendar.js';
 import { factsOf } from '../../lib/placeFacts.js';
 import { placeCount, places } from '../../lib/places.js';
+import { itemList } from '../../lib/schema.js';
 const trail = [['/paises/', 'Países']];
 const rows = await Promise.all(places.map(async (place) => ({ place, facts: await factsOf(place) })));
-const faq = [
-    { q: '¿Puedo tener negocios en varios países?', a: 'Sí. Cada negocio se crea con su país y su moneda, y tiene sus propios clientes, rutas y caja.' },
-    { q: '¿Puedo cambiar el país de mi negocio?', a: 'Solo antes de registrar clientes, cajas o gastos. Después no, para que las cuentas no se mezclen.' },
-    { q: '¿De dónde salen los festivos?', a: 'De un calendario público que nuestro servidor revisa cada año. Son los mismos en la app, en la calculadora y en estas páginas.' },
-    { q: '¿Mi país no está en la lista?', a: 'Escríbenos por WhatsApp y cuéntanos cuál es.' },
-];
-const list = { '@type': 'ItemList', name: 'Países donde funciona Cobro Fácil', numberOfItems: placeCount, itemListElement: places.map((place, i) => ({ '@type': 'ListItem', position: i + 1, name: place.place, url: new URL(place.path, Astro.site).href })) };
+const list = itemList('Países donde funciona Cobro Fácil', places.map((place) => [place.place, place.path]));
 ---
 <Base trail={trail} faq={faq} schema={[list]} type="CollectionPage" product>
     <section class="wrap py-10">
@@ -29,10 +26,10 @@ const list = { '@type': 'ItemList', name: 'Países donde funciona Cobro Fácil',
         <h2 class="h2">Los {placeCount} países, uno al lado del otro</h2>
         <p class="mt-3 max-w-2xl text-lg text-muted-foreground">Días de cobro de {year}: de lunes a sábado, sin contar los festivos de cada país.</p>
         <div class="mt-7 overflow-x-auto rounded-3xl bg-card" tabindex="0" role="region" aria-label="Comparación de países">
-            <table class="w-full min-w-[720px] text-left tabular-nums">
-                <thead class="text-sm text-muted-foreground"><tr>{['País', 'Moneda', 'Documento', 'Prefijo', 'Festivos', 'Días de cobro'].map((title) => <th scope="col" class="px-5 pb-2 pt-5 font-semibold">{title}</th>)}</tr></thead>
+            <table class="w-full min-w-[860px] text-left tabular-nums">
+                <thead class="text-sm text-muted-foreground"><tr>{['País', 'Moneda', 'Documento', 'Prefijo', 'Festivos', 'Días de cobro', 'Cobro Fácil al mes'].map((title) => <th scope="col" class="px-5 pb-2 pt-5 font-semibold">{title}</th>)}</tr></thead>
                 <tbody>{rows.map(({ place, facts }) => (
-                    <tr class="border-t border-border"><th scope="row" class="px-5"><a href={place.path} class="flex min-h-12 items-center gap-2.5 whitespace-nowrap font-bold text-primary underline-offset-4 hover:underline"><span aria-hidden="true">{place.flag}</span>{place.place}</a></th><td class="px-5 py-3">{place.currencies.join(' o ')}</td><td class="px-5 py-3">{place.document}</td><td class="px-5 py-3">{place.dial}</td><td class="px-5 py-3">{facts.days.length}</td><td class="px-5 py-3 font-bold">{facts.work}</td></tr>
+                    <tr class="border-t border-border"><th scope="row" class="px-5"><a href={place.path} class="flex min-h-12 items-center gap-2.5 whitespace-nowrap font-bold text-primary underline-offset-4 hover:underline"><span aria-hidden="true">{place.flag}</span>{place.place}</a></th><td class="px-5 py-3">{place.currencies.join(' o ')}</td><td class="px-5 py-3">{place.document}</td><td class="px-5 py-3">{place.dial}</td><td class="px-5 py-3">{facts.days.length}</td><td class="px-5 py-3">{facts.work}</td><td class="whitespace-nowrap px-5 py-3 font-bold"><Price code={place.code} /></td></tr>
                 ))}</tbody>
             </table>
         </div>

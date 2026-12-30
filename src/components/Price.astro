@@ -1,0 +1,13 @@
+---
+// Precio al mes. Con `code`, el de ese país. Sin `code`, el de Colombia; en el navegador pasa al del país de quien visita.
+// `long`: "80.000 pesos colombianos" en vez de "$ 80.000". `approx`: fuera de Colombia agrega "aprox.".
+import { price } from '../site.js';
+import { priceIn } from '../lib/buildPrices.js';
+import { HOME } from '../lib/prices.js';
+const { code = '', long = false, approx = false } = Astro.props;
+const abroad = code && code !== HOME;
+---
+<span data-price={code} class:list={(!long || abroad) && 'whitespace-nowrap'}>{abroad ? priceIn(code) : long ? price.long : price.label}</span>{approx && code !== HOME && <span class:list={!abroad && 'if-abroad'}>{' aprox.'}</span>}
+<script>
+    import '../scripts/livePrices.js';
+</script>

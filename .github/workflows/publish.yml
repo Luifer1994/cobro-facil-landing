@@ -7,6 +7,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Cada lunes se reconstruye con los festivos y los precios al día (en el navegador se refrescan solos).
+  schedule:
+    - cron: '40 9 * * 1'
 
 permissions:
   contents: read
@@ -47,6 +50,7 @@ jobs:
             ${{ steps.images.outputs.landing }}:${{ github.sha }}
             ${{ steps.images.outputs.landing }}:latest
           build-args: |
+            BUILD_ID=${{ github.run_id }}
             PUBLIC_APP_URL=https://app.cobrofacil.co
             PUBLIC_WHATSAPP=${{ vars.PUBLIC_WHATSAPP || '573117952897' }}
           cache-from: type=gha,scope=landing

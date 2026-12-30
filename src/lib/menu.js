@@ -1,13 +1,7 @@
 // Menú de arriba, igual en computador y celular. Las páginas salen de las colecciones: una nueva entra sola.
 import { getCollection } from 'astro:content';
+import { tools } from '../data/tools.js';
 import { places } from './places.js';
-
-const tools = [
-    { href: '/calculadora-de-prestamos/', label: 'Calculadora de préstamos', text: 'Cuota, total y fecha final.', icon: 'icon-[solar--calculator-linear]' },
-    { href: '/tarjeta-de-cobro-diario/', label: 'Tarjeta de cobro', text: 'Para imprimir o guardar en PDF.', icon: 'icon-[solar--clipboard-list-linear]' },
-    { href: '/recibo-de-pago-de-prestamo/', label: 'Recibo de pago', text: 'Listo para mandar por WhatsApp.', icon: 'icon-[solar--bill-check-linear]' },
-    { href: '/guias/tabla-de-cuotas-de-prestamos/', label: 'Tabla de cuotas', text: 'La cuota ya calculada, por monto.', icon: 'icon-[solar--checklist-minimalistic-linear]' },
-];
 
 export async function menu() {
     const paginas = (await getCollection('paginas')).sort((a, b) => a.data.order - b.data.order);
@@ -21,4 +15,3 @@ export async function menu() {
         { label: 'Guías', href: '/guias/' },
     ];
 }
-export { tools };

@@ -1,0 +1,8 @@
+---
+// El precio en los 18 países, cada uno con enlace a su página.
+import Price from './Price.astro';
+import { places } from '../lib/places.js';
+---
+<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{places.map(({ code, place, path, flag }) => (
+    <li class="relative flex min-h-16 items-center gap-3 rounded-2xl bg-card px-5 py-3 ring-1 ring-transparent transition-shadow hover:ring-primary"><span class="text-2xl leading-none" aria-hidden="true">{flag}</span><a href={path} class="font-semibold after:absolute after:inset-0 after:rounded-2xl">{place}</a><b class="ml-auto whitespace-nowrap font-display tabular-nums"><Price code={code} /></b></li>
+))}</ul>

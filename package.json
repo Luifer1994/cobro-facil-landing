@@ -4,6 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "astro dev",
+        "lint:arch": "node scripts/check-architecture.mjs",
+        "prebuild": "npm run -s lint:arch",
         "build": "astro build",
         "preview": "astro preview",
         "check:seo": "node scripts/check-seo.mjs"
