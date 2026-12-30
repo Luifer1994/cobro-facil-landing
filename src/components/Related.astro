@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { pages } from '../lib/pages.js';
-const { ids, title = 'Sigue por aquí' } = Astro.props;
+const { ids, title = 'Sigue por aquí', more } = Astro.props;
 // `guias/x` es una guía, el resto de colecciones son páginas, y lo demás sale de lib/pages. Un id malo rompe el build.
 const cards = await Promise.all(ids.map(async (id) => {
     const preset = pages[`/${id}/`];
@@ -12,7 +12,7 @@ const cards = await Promise.all(ids.map(async (id) => {
 }));
 ---
 <section class="wrap py-10">
-    <h2 class="h2">{title}</h2>
+    <div class="flex flex-wrap items-end justify-between gap-3"><h2 class="h2">{title}</h2>{more && <a href={more[0]} class="py-2 font-bold text-primary underline underline-offset-4">{more[1]}</a>}</div>
     <ul class="mt-6 grid gap-4 md:grid-cols-3">{cards.map((card) => (
         <li class="relative flex flex-col gap-2 rounded-3xl bg-card p-6"><h3 class="font-display text-lg font-bold leading-snug"><a href={card.href} class="after:absolute after:inset-0 after:rounded-3xl hover:underline">{card.title}</a></h3><p class="text-sm text-muted-foreground">{card.text}</p></li>
     ))}</ul>

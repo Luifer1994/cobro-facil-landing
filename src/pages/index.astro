@@ -21,6 +21,7 @@ import cobrar from '../assets/app/cobrar-hoy.png';
 const guias = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 // La tarjeta del inicio sale en la moneda de quien visita: aquí van las cifras de ejemplo de cada país.
 const cash = Object.fromEntries(await Promise.all(places.map(async (place) => [place.code, (await factsOf(place)).box])));
+const audiences = (await getCollection('paginas')).filter(({ id }) => !id.startsWith('funciones/')).sort((a, b) => a.data.order - b.data.order);
 const steps = [
     ['icon-[solar--hand-money-linear]', 'Presta', 'Documento, nombre, WhatsApp y la ubicación de la casa. Las cuotas se calculan solas, sin domingos ni festivos.'],
     ['icon-[solar--wallet-money-linear]', 'Cobra', 'El cobrador ve en el mapa a quién visitar primero. Lo atrasado se suma solo a la cuota de hoy.'],
@@ -93,14 +94,14 @@ const faq = [
     </section>
 
     <section class="wrap py-14">
-        <h2 class="h2">Un software para prestamistas, no una hoja de cálculo</h2>
-        <div class="mt-5 grid gap-6 text-lg text-muted-foreground md:grid-cols-2">
-            <p>Si tienes un <a href="/app-para-paga-diario/" class="font-semibold text-primary underline underline-offset-4">paga diario</a> o cobras semanal o quincenal, tu problema no es sumar. Es saber quién pagó hoy, cuánto hay en la calle y cuánto debe entregar cada cobrador. Mira cómo trabaja un <a href="/sistema-de-prestamos/" class="font-semibold text-primary underline underline-offset-4">sistema de préstamos</a>, qué hace un <a href="/software-para-prestamistas/" class="font-semibold text-primary underline underline-offset-4">software para prestamistas</a> y en qué momento una <a href="/control-de-prestamos-en-excel/" class="font-semibold text-primary underline underline-offset-4">hoja de Excel se queda corta</a>.</p>
-            <p>Para tu equipo es una <a href="/app-de-cobranza/" class="font-semibold text-primary underline underline-offset-4">app de cobranza</a> y una <a href="/app-para-cobradores/" class="font-semibold text-primary underline underline-offset-4">app para cobradores</a> que muestra la ruta, cobra y manda el recibo. Y si solo necesitas sacar una cuenta ahora, usa la <a href="/calculadora-de-prestamos/" class="font-semibold text-primary underline underline-offset-4">calculadora de préstamos</a> gratis, sin registro.</p>
-        </div>
+        <h2 class="h2">¿Cómo trabajas tú?</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted-foreground">Es la misma app. Cambia lo que más te va a servir.</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{audiences.map(({ id, data }) => (
+            <li class="reveal relative flex items-start gap-4 rounded-3xl bg-card p-6 ring-1 ring-transparent transition-shadow hover:ring-primary"><span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[data.icon, 'size-6']} /></span><div><h3 class="font-display text-lg font-bold"><a href={`/${id}/`} class="after:absolute after:inset-0 after:rounded-3xl">{data.nav}</a></h3><p class="mt-1 text-muted-foreground">{data.summary}</p></div></li>
+        ))}</ul>
     </section>
 
-    <Related ids={['calculadora-de-prestamos', 'tarjeta-de-cobro-diario', 'recibo-de-pago-de-prestamo']} title="Herramientas gratis para tu ruta" />
+    <Related ids={['calculadora-de-prestamos', 'tarjeta-de-cobro-diario', 'recibo-de-pago-de-prestamo']} title="Herramientas gratis para tu ruta" more={['/herramientas/', 'Ver todas']} />
 
     <section class="wrap py-8">
         <div class="flex flex-wrap items-end justify-between gap-3"><h2 class="h2">Guías para tu negocio</h2><a href="/guias/" class="py-2 font-bold text-primary underline underline-offset-4">Ver todas las guías</a></div>

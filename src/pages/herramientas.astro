@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Related from '../components/Related.astro';
+import { placeCount } from '../lib/countries.js';
+import { tools } from '../lib/menu.js';
+const trail = [['/herramientas/', 'Herramientas']];
+const when = {
+    '/calculadora-de-prestamos/': ['Antes de prestar', 'Escribes el monto, el interés y las cuotas. Te da el valor de cada pago y la fecha en que termina, sin domingos ni festivos de tu país.'],
+    '/tarjeta-de-cobro-diario/': ['Al entregar la plata', 'Una tarjeta con cada cuota, su fecha y el espacio para marcar. Imprime dos: una para el cliente y otra para el cobrador.'],
+    '/recibo-de-pago-de-prestamo/': ['Cuando te pagan', 'El comprobante con el valor, la cuota y el saldo. Lo mandas por WhatsApp o lo guardas en PDF.'],
+    '/guias/tabla-de-cuotas-de-prestamos/': ['Para consultar rápido', 'Las cuotas de los montos más usados, con 10 % y 20 % de interés. Sirve en cualquier moneda.'],
+};
+const faq = [
+    { q: '¿Las herramientas son gratis?', a: 'Sí, todas. No piden registro ni correo.' },
+    { q: '¿Funcionan en mi país?', a: `La calculadora, la tarjeta y el recibo trabajan con la moneda de ${placeCount} países. La calculadora y la tarjeta también saltan sus festivos.` },
+    { q: '¿Guardan los datos de mis clientes?', a: 'No. Todo se hace en tu navegador y lo que escribes no se envía a ningún lado.' },
+    { q: '¿Qué cambia con la app?', a: 'Estas herramientas sirven para un préstamo a la vez. La app lleva todos tus clientes, sus pagos, la ruta y la caja.' },
+];
+const list = { '@type': 'ItemList', name: 'Herramientas gratis para prestamistas', itemListElement: tools.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, name: tool.label, url: new URL(tool.href, Astro.site).href })) };
+---
+<Base trail={trail} faq={faq} schema={[list]} type="CollectionPage">
+    <section class="wrap py-10">
+        <Breadcrumbs trail={trail} />
+        <h1 class="h1 mt-5 max-w-3xl">Herramientas gratis para prestamistas</h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted-foreground">Una para cada momento del préstamo. Sin registro y desde el celular.</p>
+        <ul class="mt-9 grid gap-4 md:grid-cols-2">{tools.map((tool) => (
+            <li class="reveal relative flex flex-col gap-3 rounded-[28px] bg-card p-7 ring-1 ring-transparent transition-shadow hover:ring-primary sm:p-8">
+                <span class="grid size-14 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[tool.icon, 'size-7']} /></span>
+                <p class="mt-2 text-sm font-bold text-primary">{when[tool.href][0]}</p>
+                <h2 class="font-display text-2xl font-bold tracking-tight"><a href={tool.href} class="after:absolute after:inset-0 after:rounded-[28px]">{tool.label}</a></h2>
+                <p class="text-muted-foreground">{when[tool.href][1]}</p>
+            </li>
+        ))}</ul>
+    </section>
+    <Faq items={faq} title="Preguntas sobre las herramientas" />
+    <Related ids={['guias/como-calcular-cuotas-de-un-prestamo', 'guias/como-llevar-el-control-de-prestamos', 'sistema-de-prestamos']} />
+    <CtaBand title="Cuando ya son muchos préstamos" />
+</Base>

@@ -1,24 +1,54 @@
 ---
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { appUrl, cta, nav, whatsapp } from '../site.js';
+import { appUrl, cta, whatsapp } from '../site.js';
+import { menu } from '../lib/menu.js';
 const path = Astro.url.pathname;
-const current = (href) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+const groups = await menu();
+const inside = ({ href, base, links = [], all }) => (href ? path.startsWith(href) && !links.length : path.startsWith(base ?? '\0') || path === all?.[0] || links.some((link) => link.href === path));
 ---
 <header class="sticky top-0 z-30 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
     <div class="wrap flex h-18 items-center gap-2 sm:gap-4">
         <a href="/" aria-label="Cobro Fácil, inicio" class="shrink-0"><Logo size={30} /></a>
-        <nav class="ml-4 hidden gap-1 text-sm font-semibold text-muted-foreground lg:flex" aria-label="Principal">
-            {nav.map(([href, label]) => <a href={href} aria-current={current(href)} class="rounded-full px-3 py-2.5 hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground">{label}</a>)}
+        <nav class="ml-2 hidden whitespace-nowrap text-sm font-semibold text-muted-foreground lg:flex" aria-label="Principal">
+            {groups.map((group) => (group.href
+                ? <a href={group.href} aria-current={path === group.href ? 'page' : inside(group) ? 'true' : undefined} class="rounded-full px-2 py-2.5 hover:text-foreground xl:px-3 aria-[current]:bg-card aria-[current]:text-foreground">{group.label}</a>
+                : (
+                    <details class="group/menu relative" data-menu data-hover name="menu">
+                        <summary class:list={['flex cursor-pointer list-none items-center gap-1 rounded-full py-2.5 pl-2 pr-1.5 xl:pl-3 xl:pr-2 hover:text-foreground group-open/menu:text-foreground [&::-webkit-details-marker]:hidden', inside(group) && 'bg-card text-foreground']}>{group.label}<span class="icon-[solar--alt-arrow-down-linear] size-4 transition-transform group-open/menu:rotate-180" aria-hidden="true"></span></summary>
+                        <div class:list={['menu-panel absolute top-full pt-2', group.compact ? '-left-44 w-[600px]' : group.links.length > 4 ? '-left-3 w-[620px]' : '-left-24 w-[340px]']}>
+                            <div class="whitespace-normal rounded-3xl bg-card p-3 text-foreground shadow-pop ring-1 ring-border">
+                                <ul class:list={['grid gap-0.5', group.compact ? 'grid-cols-3' : group.links.length > 4 && 'grid-cols-2']}>{group.links.map((link) => (
+                                    <li><a href={link.href} aria-current={path === link.href ? 'page' : undefined} class="flex h-full items-center gap-3 rounded-2xl p-2.5 hover:bg-muted aria-[current]:bg-primary-soft aria-[current]:text-primary-soft-foreground">
+                                        {link.flag ? <span class="text-lg leading-none" aria-hidden="true">{link.flag}</span> : <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-soft-foreground" aria-hidden="true"><span class:list={[link.icon, 'size-5']} /></span>}
+                                        <span>{link.label}{link.text && <span class="mt-0.5 block text-[13px] font-medium leading-snug text-muted-foreground">{link.text}</span>}</span>
+                                    </a></li>
+                                ))}</ul>
+                                {group.all && <a href={group.all[0]} class="mt-1.5 flex min-h-11 items-center justify-between rounded-2xl bg-muted px-4 font-bold text-primary hover:bg-primary-soft">{group.all[1]}<span class="icon-[solar--arrow-right-linear] size-5" aria-hidden="true"></span></a>}
+                            </div>
+                        </div>
+                    </details>
+                )))}
         </nav>
         <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
             <span class="hidden sm:block"><ThemeToggle /></span>
-            <a href={`${appUrl}/login`} class="hidden h-11 items-center rounded-full px-4 text-sm font-bold sm:flex">Entrar</a>
-            <a href={whatsapp.link()} target="_blank" rel="noopener" class="flex h-11 items-center whitespace-nowrap rounded-full bg-primary px-3.5 text-sm font-bold text-primary-foreground hover:bg-primary-hover sm:px-5"><span class="max-[430px]:hidden">{cta}</span><span class="min-[431px]:hidden">WhatsApp</span></a>
+            <a href={`${appUrl}/login`} class="hidden h-11 items-center rounded-full px-3 text-sm font-bold sm:flex">Entrar</a>
+            <a href={whatsapp.link()} target="_blank" rel="noopener" class="flex h-11 items-center whitespace-nowrap rounded-full bg-primary px-3.5 text-sm font-bold text-primary-foreground hover:bg-primary-hover sm:px-5"><span class="hidden min-[431px]:max-lg:inline xl:inline">{cta}</span><span class="max-[350px]:sr-only min-[431px]:max-lg:hidden xl:hidden">WhatsApp</span><span class="icon-[solar--chat-round-dots-linear] size-5 min-[351px]:hidden" aria-hidden="true"></span></a>
             <details class="lg:hidden" data-menu>
                 <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-card [&::-webkit-details-marker]:hidden" aria-label="Menú"><span class="icon-[solar--hamburger-menu-linear] size-5" aria-hidden="true"></span></summary>
-                <nav class="absolute inset-x-3 top-full flex flex-col rounded-3xl bg-card p-3 shadow-pop" aria-label="Menú">
-                    {nav.map(([href, label]) => <a href={href} aria-current={current(href)} class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted aria-[current]:bg-primary-soft aria-[current]:text-primary-soft-foreground">{label}</a>)}
+                <nav class="menu-panel absolute inset-x-3 top-full flex max-h-[calc(100dvh-96px)] flex-col overflow-y-auto overscroll-contain rounded-3xl bg-card p-3 shadow-pop ring-1 ring-border" aria-label="Menú">
+                    {groups.map((group) => (group.href
+                        ? <a href={group.href} aria-current={path === group.href ? 'page' : undefined} class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted aria-[current]:bg-primary-soft aria-[current]:text-primary-soft-foreground">{group.label}</a>
+                        : (
+                            <details class="group/sub" name="submenu">
+                                <summary class="flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 font-semibold hover:bg-muted [&::-webkit-details-marker]:hidden">{group.label}<span class="icon-[solar--alt-arrow-down-linear] size-5 transition-transform group-open/sub:rotate-180" aria-hidden="true"></span></summary>
+                                <ul class:list={['pb-2', group.compact && 'grid grid-cols-2']}>
+                                    {group.links.map((link) => <li><a href={link.href} class="flex min-h-11 items-center gap-2.5 rounded-2xl px-4 py-2 text-[15px] text-muted-foreground hover:bg-muted">{link.flag && <span aria-hidden="true">{link.flag}</span>}{link.label}</a></li>)}
+                                    {group.all && <li class="col-span-full"><a href={group.all[0]} class="flex min-h-11 items-center rounded-2xl px-4 py-2 text-[15px] font-bold text-primary hover:bg-muted">{group.all[1]}</a></li>}
+                                </ul>
+                            </details>
+                        )))}
+                    <a href="/preguntas-frecuentes/" class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted">Preguntas frecuentes</a>
                     <a href={`${appUrl}/login`} class="rounded-2xl px-4 py-3 font-semibold hover:bg-muted">Entrar a la app</a>
                     <span class="mt-1 flex items-center justify-between border-t border-border px-4 pt-3 font-semibold sm:hidden">Tema <ThemeToggle /></span>
                 </nav>
@@ -26,9 +56,25 @@ const current = (href) => (path === href ? 'page' : path.startsWith(href) ? 'tru
         </div>
     </div>
 </header>
+<style>
+    .menu-panel { animation: menu .18s ease-out; }
+    @keyframes menu { from { opacity: 0; transform: translateY(-6px); } }
+</style>
 <script>
-    // El menú del celular se cierra con Escape o al tocar afuera. Al cambiar de página llega cerrado.
-    const close = (focus = false) => document.querySelectorAll<HTMLDetailsElement>('[data-menu][open]').forEach((menu) => { menu.open = false; if (focus) menu.querySelector('summary')?.focus(); });
+    // Los menús se cierran con Escape o al tocar afuera. En computador también abren al pasar el mouse. Al cambiar de página llegan cerrados.
+    const close = (focus = false, except?: Element | null) => document.querySelectorAll<HTMLDetailsElement>('[data-menu][open]').forEach((menu) => { if (menu === except) return; menu.open = false; if (focus) menu.querySelector('summary')?.focus(); });
     document.addEventListener('keydown', (event) => event.key === 'Escape' && close(true));
-    document.addEventListener('click', (event) => { if (!(event.target as Element).closest('[data-menu]')) close(); });
+    document.addEventListener('click', (event) => close(false, (event.target as Element).closest('[data-menu]')));
+    const setup = () => {
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        document.querySelectorAll<HTMLDetailsElement>('[data-hover]').forEach((menu) => {
+            let timer = 0;
+            let opened = 0;
+            menu.addEventListener('pointerenter', () => { clearTimeout(timer); if (!menu.open) { timer = window.setTimeout(() => { menu.open = true; opened = performance.now(); }, 70); } });
+            menu.addEventListener('pointerleave', () => { clearTimeout(timer); timer = window.setTimeout(() => { menu.open = false; }, 180); });
+            // El clic que llega justo después de abrir con el mouse no lo cierra.
+            menu.querySelector('summary')!.addEventListener('click', (event) => { clearTimeout(timer); if (menu.open && performance.now() - opened < 500) event.preventDefault(); });
+        });
+    };
+    document.addEventListener('astro:page-load', setup);
 </script>
