@@ -25,9 +25,8 @@ const message = data.whatsapp ?? 'Hola, quiero registrar mi negocio en Cobro Fá
             <h1 class="h1 mt-5">{data.h1}</h1>
             <p class="mt-5 max-w-2xl text-lg text-muted-foreground">{data.lead}</p>
             <div class="mt-7 flex flex-wrap gap-3">
-                {data.download && <a href={data.download.href} download class="btn btn-primary">{data.download.label}</a>}
-                <a href={whatsapp.link(message)} target="_blank" rel="noopener" class:list={['btn', data.download ? 'btn-soft' : 'btn-primary']}>{cta}</a>
-                {!data.download && <a href="/precio/" class="btn btn-soft">{price.label} al mes</a>}
+                <a href={whatsapp.link(message)} target="_blank" rel="noopener" class="btn btn-primary">{cta}</a>
+                <a href="/precio/" class="btn btn-soft">{price.label} al mes</a>
             </div>
         </div>
         <Phone src={data.image} alt={data.imageAlt} eager />

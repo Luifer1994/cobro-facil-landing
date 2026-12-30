@@ -9,8 +9,8 @@ const guias = (await getCollection('guias')).sort(by);
 const link = (p) => [`/${p.id}/`, p.data.nav];
 const columns = [
     ['Funciones', paginas.filter((p) => p.id.startsWith('funciones/')).map(link)],
-    ['Producto', [['/precio/', 'Precio'], ...paginas.filter((p) => !p.id.startsWith('funciones/') && !p.data.download).map(link), ['/preguntas-frecuentes/', 'Preguntas frecuentes']]],
-    ['Herramientas gratis', [['/calculadora-de-prestamos/', 'Calculadora de préstamos'], ['/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario'], ['/recibo-de-pago-de-prestamo/', 'Recibo de pago'], ...paginas.filter((p) => p.data.download).map(link)]],
+    ['Producto', [['/precio/', 'Precio'], ...paginas.filter((p) => !p.id.startsWith('funciones/')).map(link), ['/preguntas-frecuentes/', 'Preguntas frecuentes']]],
+    ['Herramientas gratis', [['/calculadora-de-prestamos/', 'Calculadora de préstamos'], ['/tarjeta-de-cobro-diario/', 'Tarjeta de cobro diario'], ['/recibo-de-pago-de-prestamo/', 'Recibo de pago']]],
     ['Guías', guias.map((g) => [`/guias/${g.id}/`, g.data.h1.replace(/:.*/, '')])],
     ['Legal', Object.values(legal).map((d) => [d.path, d.title])],
 ];

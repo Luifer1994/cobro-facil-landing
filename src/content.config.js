@@ -11,7 +11,6 @@ const paginas = defineCollection({
     schema: ({ image }) => z.object({
         ...seo, lead: z.string(), nav: z.string(), summary: z.string(), icon: z.string(), order: z.number(),
         image: image(), imageAlt: z.string(), related: z.array(z.string()).default([]), whatsapp: z.string().optional(),
-        download: z.object({ href: z.string(), label: z.string() }).optional(),
     }),
 });
 const guias = defineCollection({

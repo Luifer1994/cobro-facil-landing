@@ -32,7 +32,7 @@ Crea `src/content/guias/mi-guia.md` con los mismos campos de las otras (el build
 
 ## Herramientas gratis
 
-La calculadora y la tarjeta comparten `src/components/LoanForm.astro` y `src/lib/loanForm.js`. Las monedas están en `src/lib/countries.js`. Una página con `data-print` solo imprime esa hoja. La plantilla de Excel sale de `scripts/plantilla-excel.py`.
+La calculadora y la tarjeta comparten `src/components/LoanForm.astro` y `src/lib/loanForm.js`. Las monedas están en `src/lib/countries.js`. Una página con `data-print` solo imprime esa hoja.
 
 ## SEO
 
