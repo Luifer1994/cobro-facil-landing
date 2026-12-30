@@ -31,8 +31,8 @@ export const article = ({ path, title, description, published, updated, image })
     '@type': 'Article', headline: title, description, inLanguage: 'es-CO', datePublished: published, dateModified: updated ?? published, image,
     mainEntityOfPage: abs(path), author: { '@id': id('organizacion') }, publisher: { '@id': id('organizacion') },
 });
-export const webPage = ({ path, title, description, image, type = 'WebPage' }) => ({
-    '@type': type, '@id': `${abs(path)}#pagina`, url: abs(path), name: title, description, inLanguage: 'es-CO', isPartOf: { '@id': id('sitio') },
-    about: { '@id': id('app') }, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+export const webPage = ({ path, title, description, image, type = 'WebPage', lang = 'es-CO', about }) => ({
+    '@type': type, '@id': `${abs(path)}#pagina`, url: abs(path), name: title, description, inLanguage: lang, isPartOf: { '@id': id('sitio') },
+    about: about ? [{ '@id': id('app') }, about] : { '@id': id('app') }, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
 });
 export const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes.flat().filter(Boolean) });

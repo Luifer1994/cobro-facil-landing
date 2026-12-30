@@ -2,6 +2,7 @@
 import { countries, digits, money } from './countries.js';
 import { holidaysOf, loadHolidays } from './holidays.js';
 import { dateKey, parseDate, schedule } from './loan.js';
+import { visitorCountry } from './where.js';
 
 export const day = (key, style) => parseDate(key).toLocaleDateString('es-CO', style).replaceAll('.', '');
 
@@ -52,6 +53,7 @@ export function bindLoanForm(form, render, maxCuotas = 400) {
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', (event) => event.preventDefault());
+    pais.value = visitorCountry();
     if (pais.value !== 'CO') setCountry();
     update();
 }

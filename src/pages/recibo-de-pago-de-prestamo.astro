@@ -65,6 +65,7 @@ const text = [['negocio', 'Tu negocio', 'Cr√©ditos El Sol'], ['cliente', 'Recib√
     import { countries, digits, money } from '../lib/countries.js';
     import { dateKey } from '../lib/loan.js';
     import { day } from '../lib/loanForm.js';
+    import { visitorCountry } from '../lib/where.js';
 
     function setup() {
         const form = document.querySelector<HTMLFormElement>('#recibo');
@@ -73,6 +74,7 @@ const text = [['negocio', 'Tu negocio', 'Cr√©ditos El Sol'], ['cliente', 'Recib√
         const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
         const share = document.querySelector<HTMLAnchorElement>('[data-share]')!;
         if (!field('fecha').value) field('fecha').value = dateKey(new Date());
+        field('pais').value = visitorCountry();
         const country = () => (countries as any)[field('pais').value];
         const amount = (name: string) => (field(name).value ? money(digits(field(name).value) * country().units, field('pais').value) : '');
         const group = (name: string) => { const input = field(name); input.value = input.value ? digits(input.value).toLocaleString(country().locale) : ''; };

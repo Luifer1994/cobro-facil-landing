@@ -1,0 +1,18 @@
+---
+// Año completo con los festivos marcados y los días de cobro de cada mes (de lunes a sábado, sin festivos).
+const { calendar, year } = Astro.props;
+const html = ({ blank, days }) => '<u></u>'.repeat(blank) + days.map((kind, i) => (kind === 'f' ? `<b>${i + 1}</b>` : kind ? `<s>${i + 1}</s>` : `<i>${i + 1}</i>`)).join('');
+---
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{calendar.map((month) => (
+    <li class="rounded-3xl bg-card p-4 sm:p-5">
+        <p class="font-display font-bold capitalize">{month.name}<span class="sr-only"> de {year}</span></p>
+        <div class="month mt-3" aria-hidden="true" set:html={html(month)} />
+        <p class="mt-3 text-sm text-muted-foreground"><b class="text-foreground">{month.work}</b> días de cobro</p>
+    </li>
+))}</ul>
+<style is:global>
+    .month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 11px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+    .month > * { display: grid; aspect-ratio: 1; place-items: center; border-radius: 999px; font-style: normal; font-weight: 500; text-decoration: none; }
+    .month s { color: var(--muted-foreground); opacity: .55; }
+    .month b { background: var(--accent); color: var(--accent-foreground); font-weight: 700; }
+</style>

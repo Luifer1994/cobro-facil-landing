@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { price, whatsapp } from '../site.js';
 import { legal } from '../legal/index.js';
+import { places } from '../lib/places.js';
 const by = (a, b) => a.data.order - b.data.order;
 const paginas = (await getCollection('paginas')).sort(by);
 const guias = (await getCollection('guias')).sort(by);
@@ -19,12 +20,16 @@ const columns = [
     <div class="wrap flex flex-col gap-10 py-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
         <div class="flex flex-wrap items-center justify-between gap-5">
             <Logo white />
-            <p class="text-sm text-hero-muted">{price.label} al mes, todo incluido · <a href={whatsapp.link()} target="_blank" rel="noopener" class="font-bold text-white underline underline-offset-4">WhatsApp {whatsapp.label}</a></p>
+            <p class="text-sm text-hero-muted">{price.long} al mes, todo incluido · <a href={whatsapp.link()} target="_blank" rel="noopener" class="font-bold text-white underline underline-offset-4">WhatsApp {whatsapp.label}</a></p>
         </div>
         <nav class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5" aria-label="Pie de página">
             {columns.map(([title, links]) => (
                 <div><p class="font-display font-bold">{title}</p><ul class="mt-2 flex flex-col">{links.map(([href, label]) => <li><a href={href} class="block py-1.5 text-sm text-hero-muted hover:text-white">{label}</a></li>)}</ul></div>
             ))}
+        </nav>
+        <nav class="border-t border-hero-line pt-8" aria-label="Países">
+            <a href="/paises/" class="inline-block py-1 font-display font-bold underline-offset-4 hover:underline">Países</a>
+            <ul class="mt-2 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-6">{places.map(({ path, place }) => <li><a href={path} class="block py-1.5 text-sm text-hero-muted hover:text-white">{place}</a></li>)}</ul>
         </nav>
         <div class="flex flex-col gap-2 border-t border-hero-line pt-6 text-sm text-hero-muted">
             <p class="max-w-3xl">Cobro Fácil es un software. No presta dinero ni cobra deudas. Cada negocio responde por sus créditos, sus cobros y las normas que le aplican.</p>

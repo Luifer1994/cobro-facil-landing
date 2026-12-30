@@ -12,22 +12,23 @@ import { article, breadcrumbs, faqPage, graph, organization, software, webPage, 
 /**
  * Cabeza de todas las páginas: título, descripción, canónica, imagen para compartir y datos estructurados.
  * `trail`: migas [[ruta, texto]…] · `faq`: [{ q, a }] · `guide`: { published, updated } si es una guía ·
+ * `lang` y `about`: idioma y país, en las páginas de /paises/ ·
  * `product`: suma el software con su precio · `schema`: nodos extra · `type`: tipo de página de schema.org.
  */
 const path = Astro.url.pathname;
 const preset = pages[path] ?? {};
-const { title = preset.title, description = preset.description ?? defaultDescription, ogAlt = preset.og ?? title, trail = [], faq = [], guide, product = false, schema = [], type = 'WebPage', noindex = false } = Astro.props;
+const { title = preset.title, description = preset.description ?? defaultDescription, ogAlt = preset.og ?? title, trail = [], faq = [], guide, product = false, schema = [], type = 'WebPage', noindex = false, lang = 'es-CO', about } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const image = new URL(`/og/${noindex ? 'inicio' : ogSlug(path)}.png`, Astro.site).href;
 const jsonLd = graph(
-    organization, website, webPage({ path, title, description, image, type }),
+    organization, website, webPage({ path, title, description, image, type, lang, about }),
     product && software, trail.length > 0 && breadcrumbs(trail), faq.length > 0 && faqPage(faq),
     guide && article({ path, title: ogAlt, description, image, published: guide.published.toISOString(), updated: guide.updated?.toISOString() }), schema,
 );
 ---
 
 <!doctype html>
-<html lang="es-CO">
+<html lang={lang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -37,7 +38,7 @@ const jsonLd = graph(
         {!noindex && <link rel="canonical" href={canonical} />}
         <meta property="og:type" content={guide ? 'article' : 'website'} />
         <meta property="og:site_name" content={name} />
-        <meta property="og:locale" content="es_CO" />
+        <meta property="og:locale" content={lang === 'es' ? 'es_LA' : lang.replace('-', '_')} />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />

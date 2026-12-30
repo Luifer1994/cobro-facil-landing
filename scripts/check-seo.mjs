@@ -39,7 +39,7 @@ for (const [path, html] of pages) {
     for (const [, raw] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
         const href = decode(raw);
         if (!/^[/#]/.test(href)) continue;
-        const [target, hash] = [href.split('#')[0] || path, href.split('#')[1]];
+        const [target, hash] = [href.split(/[?#]/)[0] || path, href.split('#')[1]];
         if (target !== path) linked.add(target);
         if (!pages.has(target)) fail(`enlace roto ${href}`);
         else if (hash && !pages.get(target).includes(`id="${hash}"`)) fail(`ancla que no existe ${href}`);

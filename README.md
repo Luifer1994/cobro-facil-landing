@@ -26,6 +26,8 @@ Con Docker se levanta junto con la API y la app desde [cobro-facil-docker](https
 | Datos estructurados (schema.org) | `src/lib/schema.js` |
 | Cuotas de la calculadora | `src/lib/loan.js`, copia de `cobro-facil-app/src/lib/loan/loan.js` |
 | Países y monedas | `src/lib/countries.json`, igual a `cobro-facil-api/resources/countries.json` y a la de la app: se cambia en los tres |
+| Páginas de países y mapa | `src/lib/places.js` (textos), `src/lib/placeFacts.js` (cifras y ejemplos), `src/components/CountryMap.astro` y `src/lib/countryMap.js` (movimiento), `src/lib/map.json` (formas de Natural Earth, dominio público) |
+| Festivos al construir | `src/lib/calendar.js` los pide al servidor. Si no responde, el build falla y sigue publicada la versión anterior. Otro servidor: `HOLIDAYS_API=http://localhost:8010 npm run build` |
 | Festivos | Los da el servidor (`/api/public/holidays/PE/2027`), los mismos de la app: `src/lib/holidays.js`. Otra API con `PUBLIC_API_URL` |
 
 ## Agregar una guía
