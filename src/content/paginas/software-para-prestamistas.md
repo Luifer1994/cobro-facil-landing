@@ -1,5 +1,5 @@
 ---
-title: Software para prestamistas en Colombia | Cobro Fácil
+title: Software para prestamistas y cobro diario | Cobro Fácil
 description: Programa para prestamistas con clientes, créditos, cuotas, rutas, cobradores y caja en una sola app. Sin planes, todo incluido por $ 80.000 al mes.
 h1: Software para prestamistas que cobran por cuotas
 nav: Software para prestamistas
@@ -41,6 +41,10 @@ Los programas de contabilidad no saben qué es una base, una ruta o una renovaci
 - **Administrador:** abre cajas, liquida y crea usuarios.
 - **Supervisor:** sigue sus rutas en vivo y aprueba créditos.
 - **Cobrador:** ve su ruta, cobra, presta y anota gastos.
+
+## Con la moneda y los festivos de tu país
+
+Funciona en 18 países de Latinoamérica, de México a Argentina. Al crear tu negocio se elige el país y todo sale a su medida: la moneda, los celulares y el WhatsApp de los clientes, los documentos y los festivos que se saltan las cuotas.
 
 ## Cómo empezar
 

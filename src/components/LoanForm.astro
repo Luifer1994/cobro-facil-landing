@@ -13,6 +13,7 @@ const { id } = Astro.props;
     <label class="font-semibold">Fecha del préstamo<input name="inicio" type="date" class="field" aria-describedby={`${id}-error`} /></label>
     <label class="font-semibold sm:col-span-2">Redondear la cuota a<select name="redondeo" class="field"><option value="1">Sin redondeo</option><option value="100">$ 100</option><option value="500">$ 500</option><option value="1000" selected>$ 1.000</option></select></label>
     <label class="flex min-h-11 items-center gap-3 font-semibold"><input name="domingos" type="checkbox" checked class="size-5 accent-primary" />No cobrar domingos</label>
-    <label data-holidays class="flex min-h-11 items-center gap-3 font-semibold [&[hidden]]:hidden"><input name="festivos" type="checkbox" checked class="size-5 accent-primary" />No cobrar festivos</label>
+    <label class="flex min-h-11 items-center gap-3 font-semibold"><input name="festivos" type="checkbox" checked class="size-5 accent-primary" /><span>No cobrar <span data-holidays>festivos</span></span></label>
+    <p data-holidays-note role="status" class="text-sm text-muted-foreground empty:hidden sm:col-span-2"></p>
     <p id={`${id}-error`} role="alert" class="min-h-6 font-semibold text-danger sm:col-span-2"></p>
 </form>

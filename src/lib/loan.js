@@ -1,4 +1,4 @@
-/* Cuotas y festivos de Colombia para la calculadora pública. Copia de cobro-facil-app/src/lib/loan/loan.js:
+/* Cuotas de la calculadora pública. Los festivos llegan por `holidayName` (holidays.js); sin él se usan los de Colombia. Copia de cobro-facil-app/src/lib/loan/loan.js:
    interés simple sobre el monto, cuotas iguales redondeadas y la última ajusta la diferencia. Si la app cambia, cambia aquí. */
 const pad = n => String(n).padStart(2, '0');
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -30,7 +30,7 @@ const holidayName = d => festivos(d.getFullYear()).get(key(d)) || null;
 /** ¿Se cobra este día? offDays: días de la semana sin cobro (0 = domingo … 6 = sábado) */
 function isWorkday(d, cfg) {
   if ((cfg.offDays || []).includes(d.getDay())) return false;
-  if (cfg.skipHolidays !== false && holidayName(d)) return false;
+  if (cfg.skipHolidays !== false && cfg.holidayName(d)) return false;
   return true;
 }
 function nextWorkday(d, cfg) { let x = d; for (let i = 0; i < 60 && !isWorkday(x, cfg); i++) x = addDays(x, 1); return x; }
@@ -45,7 +45,7 @@ function schedule(o) {
   const red = +o.redondeo || 100;
   const total = Math.round(monto * (1 + tasa));
   const valor = Math.ceil(total / n / red) * red;
-  const cfg = { offDays: o.offDays || [], skipHolidays: o.skipHolidays !== false };
+  const cfg = { offDays: o.offDays || [], skipHolidays: o.skipHolidays !== false, holidayName: o.holidayName ? (d) => o.holidayName(key(d)) : holidayName };
   const inicio = parse(o.inicio || new Date());
   const freq = o.frecuencia || 'diario';
   const step = freq === 'semanal' ? 7 : freq === 'quincenal' ? 15 : freq === 'cada' ? Math.max(1, +o.cadaDias || 2) : 1;
@@ -56,7 +56,7 @@ function schedule(o) {
     else if (i === 0 && o.primerCobro === 'mismo') target = inicio;
     else target = addDays(base, step);
     let f = target;
-    while (!isWorkday(f, cfg)) { saltos.push({ fecha: key(f), motivo: holidayName(f) || 'Día sin cobro' }); f = addDays(f, 1); }
+    while (!isWorkday(f, cfg)) { saltos.push({ fecha: key(f), motivo: cfg.holidayName(f) || 'Día sin cobro' }); f = addDays(f, 1); }
     const v = i === n - 1 ? total - acc : Math.min(valor, total - acc);
     out.push({ n: i + 1, fecha: key(f), valor: Math.max(0, v), pagado: 0 });
     acc += v; base = freq === 'diario' ? f : target;

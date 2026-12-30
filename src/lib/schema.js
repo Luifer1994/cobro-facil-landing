@@ -1,5 +1,6 @@
 // Datos estructurados (schema.org). Un solo grafo por página, unido por @id. Nada de calificaciones ni reseñas
 // inventadas: Google las penaliza. Cuando haya reseñas reales se agregan en `software`.
+import { countries } from './countries.js';
 import { defaultDescription, included, name, price, url, whatsapp } from '../site.js';
 
 const id = (hash) => `${url}/#${hash}`;
@@ -8,8 +9,8 @@ const abs = (path) => new URL(path, url).href;
 export const organization = {
     '@type': 'Organization', '@id': id('organizacion'), name, url: `${url}/`,
     logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
-    areaServed: { '@type': 'Country', name: 'Colombia' },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${whatsapp.phone}`, url: `https://wa.me/${whatsapp.phone}`, areaServed: 'CO', availableLanguage: 'es' },
+    areaServed: Object.values(countries).map(({ place }) => ({ '@type': 'Country', name: place })),
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${whatsapp.phone}`, url: `https://wa.me/${whatsapp.phone}`, areaServed: Object.keys(countries), availableLanguage: 'es' },
 };
 export const website = { '@type': 'WebSite', '@id': id('sitio'), url: `${url}/`, name, inLanguage: 'es-CO', publisher: { '@id': id('organizacion') } };
 export const software = {

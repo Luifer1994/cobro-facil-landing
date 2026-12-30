@@ -7,6 +7,7 @@ import FeatureGrid from '../components/FeatureGrid.astro';
 import Phone from '../components/Phone.astro';
 import PriceCard from '../components/PriceCard.astro';
 import Related from '../components/Related.astro';
+import { placeCount, places } from '../lib/countries.js';
 import { cta, price, whatsapp } from '../site.js';
 import mapa from '../assets/app/mapa-ruta-de-cobro.png';
 import liquidacion from '../assets/app/liquidacion-del-dia.png';
@@ -15,7 +16,7 @@ import panel from '../assets/app/panel-del-negocio.png';
 const guias = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const split = [['Falta por cobrar', '$ 1.064.000'], ['Prestado hoy', '$ 3.200.000'], ['Gastos', '$ 96.000']];
 const steps = [
-    ['icon-[solar--hand-money-linear]', 'Presta', 'Cédula, nombre, WhatsApp y la ubicación de la casa. Las cuotas se calculan solas, sin domingos ni festivos.'],
+    ['icon-[solar--hand-money-linear]', 'Presta', 'Documento, nombre, WhatsApp y la ubicación de la casa. Las cuotas se calculan solas, sin domingos ni festivos.'],
     ['icon-[solar--wallet-money-linear]', 'Cobra', 'El cobrador ve en el mapa a quién visitar primero. Lo atrasado se suma solo a la cuota de hoy.'],
     ['icon-[solar--calculator-linear]', 'Liquida', 'Base + cobrado − préstamos − gastos. Cuentas los billetes y la app te dice si cuadra.'],
 ];
@@ -28,9 +29,9 @@ const faq = [
     { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio. Es un solo precio con todo incluido: cobradores, rutas, clientes y créditos sin límite.` },
     { q: '¿Cómo empiezo?', a: 'Escríbenos por WhatsApp. Creamos tu negocio, te entregamos el usuario de administrador y te ayudamos a instalar la app en los celulares.' },
     { q: '¿Qué pasa si el cobrador no tiene señal?', a: 'Sigue cobrando y prestando. Todo se guarda en el celular con la hora real y sube solo cuando vuelve la señal, sin contarse dos veces.' },
-    { q: '¿Cómo se calculan las cuotas?', a: 'Monto más interés, dividido en cuotas iguales. Tú eliges los días que no se cobra y si se saltan los festivos de Colombia.' },
+    { q: '¿Cómo se calculan las cuotas?', a: 'Monto más interés, dividido en cuotas iguales. Tú eliges los días que no se cobra y si se saltan los festivos de tu país.' },
     { q: '¿Puedo tener varias rutas y cobradores?', a: 'Sí. Cada cobrador ve solo sus rutas y tú ves todo el negocio en el panel.' },
-    { q: '¿Funciona fuera de Colombia?', a: 'Hoy la app trabaja con pesos, festivos y celulares de Colombia. Si tu negocio está en otro país, escríbenos por WhatsApp, dinos cuál es y te contamos cómo va. La calculadora, la tarjeta y el recibo ya sirven con la moneda de 17 países.' },
+    { q: '¿Funciona fuera de Colombia?', a: `Sí. Funciona en ${placeCount} países: ${places}. Cada negocio trabaja con la moneda, los celulares, los documentos y los festivos del suyo.` },
     { q: '¿Funciona en iPhone, Android y computador?', a: 'Sí. El dueño suele usarlo en el computador y los cobradores en el celular.' },
 ];
 ---

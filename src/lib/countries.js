@@ -1,29 +1,19 @@
-// Moneda de cada país para la calculadora, la tarjeta y el recibo. `units`: unidades por peso (100 = con centavos).
-// Los festivos solo los conocemos en Colombia: en los demás países esa opción se oculta.
-const big = [1, 100, 500, 1000];
-const small = [1, 25, 50, 100, 500];
-const c = (name, symbol, amount, { units = 100, rounding = units === 1 ? big : small, round = units === 1 ? 1000 : 100, locale = 'es-MX' } = {}) => ({ name, symbol, amount, units, rounding, round, locale });
-const dot = 'es-CO';
+// Países de la calculadora, la tarjeta y el recibo. countries.json es la misma tabla de la API y de la app
+// (cobro-facil-api/resources/countries.json): si cambia una, cambian las tres. Aquí no se escribe ningún dato a mano.
+import table from './countries.json';
 
-export const countries = {
-    CO: c('Colombia (pesos)', '$', 500000, { units: 1, locale: dot }),
-    AR: c('Argentina (pesos)', '$', 200000, { units: 1, locale: dot }),
-    BO: c('Bolivia (bolivianos)', 'Bs', 2000, { locale: dot }),
-    CL: c('Chile (pesos)', '$', 200000, { units: 1, locale: dot }),
-    CR: c('Costa Rica (colones)', '₡', 100000, { units: 1, locale: dot }),
-    EC: c('Ecuador (dólares)', 'US$', 300),
-    SV: c('El Salvador (dólares)', 'US$', 300),
-    GT: c('Guatemala (quetzales)', 'Q', 2000),
-    HN: c('Honduras (lempiras)', 'L', 5000),
-    MX: c('México (pesos)', '$', 5000),
-    NI: c('Nicaragua (córdobas)', 'C$', 8000),
-    PA: c('Panamá (dólares)', 'US$', 300),
-    PY: c('Paraguay (guaraníes)', '₲', 1000000, { units: 1, locale: dot }),
-    PE: c('Perú (soles)', 'S/', 1000),
-    DO: c('República Dominicana (pesos)', 'RD$', 10000),
-    UY: c('Uruguay (pesos)', '$U', 10000, { units: 1, locale: dot, rounding: [1, 10, 50, 100], round: 10 }),
-    VE: c('Venezuela (dólares)', 'US$', 200),
+/** `units`: unidades por peso (100 = con centavos). `rounding`, `round` y `min` van en la unidad mínima; `amount`, en pesos. */
+const entry = ({ name, currencies, holiday }) => {
+    const { symbol, decimals, locale, roundings, sample, min_loan: min, name: currency } = table.currencies[currencies[0]];
+    const units = 10 ** decimals;
+    return { place: name, name: `${name} (${currency.split(' ')[0]})`, symbol, units, locale, min, amount: (sample * 5) / units, rounding: [...new Set([1, ...roundings])], round: roundings.at(-1), holidays: holiday.split(' ').map((word) => `${word}s`).join(' ') };
 };
+export const countries = Object.fromEntries(Object.entries(table.countries).map(([code, data]) => [code, entry(data)])
+    .sort(([a, x], [b, y]) => (b === 'CO') - (a === 'CO') || x.name.localeCompare(y.name, 'es')));
+
+/** "Argentina, Bolivia, …y Venezuela", para los textos. */
+export const placeCount = Object.keys(countries).length;
+export const places = new Intl.ListFormat('es', { type: 'conjunction' }).format(Object.values(countries).map(({ place }) => place).sort((a, b) => a.localeCompare(b, 'es')));
 
 /** `value` en la unidad mínima (pesos en Colombia, centavos en Ecuador). Sin centavos cuando el valor es entero. */
 export function money(value, code = 'CO') {

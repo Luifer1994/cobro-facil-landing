@@ -4,13 +4,14 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Related from '../components/Related.astro';
+import { placeCount, places } from '../lib/countries.js';
 import { price } from '../site.js';
 const trail = [['/preguntas-frecuentes/', 'Preguntas frecuentes']];
 const groups = [
     ['Precio y registro', [
         { q: '¿Cuánto cuesta Cobro Fácil?', a: `${price.label} al mes por negocio, con todo incluido y sin límite de cobradores, rutas, clientes o créditos.` },
         { q: '¿Cómo registro mi negocio?', a: 'Escríbenos por WhatsApp con el nombre del negocio, tu documento, tu celular y tu correo. Lo creamos, te entregamos el acceso de administrador y te ayudamos a instalar la app.' },
-        { q: '¿Funciona fuera de Colombia?', a: 'Hoy la app trabaja con pesos, festivos y celulares de Colombia. Si tu negocio está en otro país, escríbenos por WhatsApp, dinos cuál es y te contamos cómo va. La calculadora, la tarjeta y el recibo ya sirven con la moneda de 17 países.' },
+        { q: '¿Funciona fuera de Colombia?', a: `Sí. Funciona en ${placeCount} países: ${places}. Cada negocio trabaja con la moneda, los celulares, los documentos y los festivos del suyo.` },
         { q: '¿Cobro Fácil presta dinero?', a: 'No. Es un software para negocios que prestan su propio dinero. No entregamos créditos, no recibimos pagos y no cobramos deudas.' },
     ]],
     ['En la calle', [
@@ -21,7 +22,7 @@ const groups = [
     ]],
     ['Créditos y caja', [
         { q: '¿Puedo cobrar semanal, quincenal o mensual?', a: 'Sí. También a diario o cada cierto número de días.' },
-        { q: '¿Se saltan los festivos?', a: 'Sí, si lo activas. La app conoce los festivos de Colombia y también puedes marcar qué días de la semana no se cobra.' },
+        { q: '¿Se saltan los festivos?', a: 'Sí, si lo activas. La app conoce los festivos de cada país y también puedes marcar qué días de la semana no se cobra.' },
         { q: '¿Qué pasa cuando un cliente se atrasa?', a: 'Lo vencido se suma a la cuota de hoy y el cliente cambia de estado. Tú defines desde cuántas cuotas vencidas está en mora.' },
         { q: '¿Se puede borrar un pago?', a: 'No. Se anula con un motivo y queda marcado en el historial, para que siempre se sepa qué pasó.' },
     ]],

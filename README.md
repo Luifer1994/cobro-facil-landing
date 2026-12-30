@@ -24,7 +24,9 @@ Con Docker se levanta junto con la API y la app desde [cobro-facil-docker](https
 | Título y descripción de las demás páginas | `src/lib/pages.js` |
 | Términos, privacidad y eliminar cuenta | `src/legal/*.js`, iguales a `cobro-facil-app/src/modules/legal/content`: se cambian en los dos |
 | Datos estructurados (schema.org) | `src/lib/schema.js` |
-| Cuotas y festivos de la calculadora | `src/lib/loan.js`, copia de `cobro-facil-app/src/lib/loan/loan.js` |
+| Cuotas de la calculadora | `src/lib/loan.js`, copia de `cobro-facil-app/src/lib/loan/loan.js` |
+| Países y monedas | `src/lib/countries.json`, igual a `cobro-facil-api/resources/countries.json` y a la de la app: se cambia en los tres |
+| Festivos | Los da el servidor (`/api/public/holidays/PE/2027`), los mismos de la app: `src/lib/holidays.js`. Otra API con `PUBLIC_API_URL` |
 
 ## Agregar una guía
 
@@ -32,7 +34,7 @@ Crea `src/content/guias/mi-guia.md` con los mismos campos de las otras (el build
 
 ## Herramientas gratis
 
-La calculadora y la tarjeta comparten `src/components/LoanForm.astro` y `src/lib/loanForm.js`. Las monedas están en `src/lib/countries.js`. Una página con `data-print` solo imprime esa hoja.
+La calculadora y la tarjeta comparten `src/components/LoanForm.astro` y `src/lib/loanForm.js`. Los países salen de `src/lib/countries.json`. Una página con `data-print` solo imprime esa hoja.
 
 ## SEO
 

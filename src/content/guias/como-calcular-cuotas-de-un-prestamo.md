@@ -48,4 +48,4 @@ El cálculo de la cuota no cambia con la frecuencia, pero el plazo sí. El mismo
 
 ## Hazlo sin cuentas
 
-La [calculadora de préstamos](/calculadora-de-prestamos/) te da la cuota, el total y el calendario completo con los festivos de Colombia. Es gratis y no pide registro.
+La [calculadora de préstamos](/calculadora-de-prestamos/) te da la cuota, el total y el calendario completo con los festivos de tu país. Es gratis y no pide registro.
