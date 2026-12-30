@@ -64,19 +64,19 @@ const app = { '@type': 'WebApplication', name: 'Calculadora de préstamos', url:
             const last = rows.at(-1);
             const values: Record<string, string> = {
                 cuota: money(rows[0].valor), total: money(plan.total), interes: money(plan.interes), ultima: money(last.valor),
-                fin: day(last.fecha, { day: 'numeric', month: 'short', year: 'numeric' }),
-                saltos: rows.length < plan.pedidas ? `Con ese redondeo el préstamo se paga en ${rows.length} cuotas.` : plan.saltos.length ? `Se saltan ${plan.saltos.length} ${plan.saltos.length === 1 ? 'día' : 'días'} ${plan.motivo}.` : '',
+                fin: plan.buscando ? '…' : day(last.fecha, { day: 'numeric', month: 'short', year: 'numeric' }),
+                saltos: rows.length < plan.pedidas ? `Con ese redondeo el préstamo se paga en ${rows.length} cuotas.` : plan.saltos.length && !plan.buscando ? `Se saltan ${plan.saltos.length} ${plan.saltos.length === 1 ? 'día' : 'días'} ${plan.motivo}.` : '',
             };
             for (const [key, value] of Object.entries(values)) out(key).textContent = value;
             out('plan').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
                 const item = document.createElement('li');
                 item.className = 'flex justify-between gap-3 rounded-2xl bg-muted px-4 py-3 text-sm';
-                const date = document.createElement('span'); date.textContent = `${c.n}. ${day(c.fecha, { weekday: 'short', day: 'numeric', month: 'short' })}`;
+                const date = document.createElement('span'); date.textContent = `${c.n}. ${plan.buscando ? '…' : day(c.fecha, { weekday: 'short', day: 'numeric', month: 'short' })}`;
                 const value = document.createElement('b'); value.className = 'tabular-nums'; value.textContent = money(c.valor);
                 item.append(date, value);
                 return item;
             }));
-            const text = `Préstamo de ${money(plan.monto)}\nTotal: ${values.total}\n${rows.length} cuotas de ${values.cuota}${last.valor !== rows[0].valor ? ` (la última de ${values.ultima})` : ''}\nTermina el ${values.fin}\n\nCalculado en cobrofacil.co/calculadora-de-prestamos/`;
+            const text = `Préstamo de ${money(plan.monto)}\nTotal: ${values.total}\n${rows.length} cuotas de ${values.cuota}${last.valor !== rows[0].valor ? ` (la última de ${values.ultima})` : ''}${plan.buscando ? '' : `\nTermina el ${values.fin}`}\n\nCalculado en cobrofacil.co/calculadora-de-prestamos/`;
             share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
         });
     }

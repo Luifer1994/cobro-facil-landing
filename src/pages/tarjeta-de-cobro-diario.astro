@@ -68,7 +68,7 @@ const app = { '@type': 'WebApplication', name: 'Generador de tarjetas de cobro d
         bindLoanForm(form, (plan: any) => {
             const blank = (form.elements.namedItem('blanco') as HTMLInputElement).checked;
             const { rows, money } = plan;
-            const values: Record<string, string> = { cliente: value('cliente'), inicio: day(plan.inicio, long), monto: money(plan.monto), total: money(plan.total), cuota: money(rows[0].valor), fin: day(rows.at(-1).fecha, long) };
+            const values: Record<string, string> = { cliente: value('cliente'), inicio: day(plan.inicio, long), monto: money(plan.monto), total: money(plan.total), cuota: money(rows[0].valor), fin: plan.buscando ? '…' : day(rows.at(-1).fecha, long) };
             for (const key of Object.keys(values)) out(key).textContent = blank ? '' : values[key];
             out('negocio').textContent = value('negocio') || (blank ? '' : 'Tu negocio');
             out('cuadros').replaceChildren(...rows.map((c: { n: number; fecha: string; valor: number }) => {
@@ -76,7 +76,7 @@ const app = { '@type': 'WebApplication', name: 'Generador de tarjetas de cobro d
                 box.className = 'flex h-16 flex-col justify-between rounded-md border border-[#999] p-1 text-[11px] leading-tight break-inside-avoid';
                 const top = document.createElement('span'); top.className = 'flex justify-between gap-1';
                 const n = document.createElement('b'); n.textContent = String(c.n);
-                const date = document.createElement('span'); date.textContent = blank ? '' : day(c.fecha, { day: 'numeric', month: 'short' });
+                const date = document.createElement('span'); date.textContent = blank || plan.buscando ? '' : day(c.fecha, { day: 'numeric', month: 'short' });
                 const amount = document.createElement('span'); amount.className = 'text-right text-[#555] tabular-nums'; amount.textContent = blank ? '' : money(c.valor);
                 top.append(n, date); box.append(top, amount);
                 return box;

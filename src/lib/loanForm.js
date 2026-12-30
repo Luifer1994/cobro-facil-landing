@@ -40,10 +40,12 @@ export function bindLoanForm(form, render, maxCuotas = 400) {
         // Al llegar los festivos el plan se alarga y puede entrar en otro año: por eso se vuelve a revisar.
         if (skipHolidays) loadHolidays(code, years).then((changed) => { if (changed) update(); });
         const failed = skipHolidays ? years.filter((year) => holidaysOf(code, year) === null) : [];
-        note.textContent = failed.length ? `No tenemos los ${word} de ${failed.length > 2 ? `${failed[0]} a ${failed.at(-1)}` : failed.join(' y ')}: revisa esas fechas a mano.` : '';
+        // Mientras llegan, las fechas pueden cambiar: no se muestran (`plan.buscando`).
+        const buscando = skipHolidays && years.some((year) => holidaysOf(code, year) === undefined);
+        note.textContent = buscando ? `Buscando los ${word}…` : failed.length ? `No tenemos los ${word} de ${failed.length > 2 ? `${failed[0]} a ${failed.at(-1)}` : failed.join(' y ')}: revisa esas fechas a mano.` : '';
         // Con pocas cuotas y mucho redondeo las últimas pueden quedar en cero: esas no se muestran.
         const motivo = [field('domingos').checked && 'domingos', skipHolidays && word].filter(Boolean).join(' y ');
-        render({ ...plan, rows: plan.cuotas.filter((c) => c.valor > 0), pedidas: cuotas, code, motivo: `por ${motivo}`, money: (value) => money(value, code) });
+        render({ ...plan, rows: plan.cuotas.filter((c) => c.valor > 0), pedidas: cuotas, buscando, code, motivo: `por ${motivo}`, money: (value) => money(value, code) });
     };
     amount.addEventListener('input', () => { const value = digits(amount.value); amount.value = value ? value.toLocaleString(countries[pais.value].locale) : ''; });
     pais.addEventListener('change', setCountry);
